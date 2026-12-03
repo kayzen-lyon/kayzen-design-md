@@ -2,7 +2,7 @@
  * Formulaire d'analyse + résultat : nuancier, échelle typographique, contrastes
  * et fichiers à copier ou télécharger.
  */
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Check, Copy, Download, Loader2 } from "lucide-react";
 import type { ExtractResult, GeneratedFiles } from "@/engine/types";
 import { extractLocally } from "@/lib/local-extract";
@@ -29,6 +29,18 @@ const download = (name: string, content: string) => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
+/** Secondes écoulées pendant une analyse, pour montrer qu'elle avance. */
+const useElapsed = (running: boolean) => {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    setSeconds(0);
+    if (!running) return;
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+  return seconds;
+};
+
 const fileName = (host: string, file: keyof GeneratedFiles) => (file === "DESIGN.md" ? `DESIGN-${host}.md` : file);
 
 export const Generator = () => {
@@ -52,7 +64,7 @@ export const Generator = () => {
         requestAnimationFrame(() => resultRef.current?.focus());
         return;
       }
-      if (!res.ok || data.error) throw new Error(data.error ?? `Erreur ${res.status}`);
+      if (!res.ok || data.error) throw new Error(data.error ?? `Le service n'a pas pu analyser cette page (code ${res.status}). Réessayez dans un instant.`);
       setState({ status: "done", result: data });
       requestAnimationFrame(() => resultRef.current?.focus());
     } catch (err) {
@@ -63,9 +75,11 @@ export const Generator = () => {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (url.trim()) void run(url.trim());
+    else setState({ status: "error", message: "Saisissez l'adresse d'une page publique, par exemple https://www.exemple.fr." });
   };
 
   const loading = state.status === "loading";
+  const elapsed = useElapsed(loading);
 
   return (
     <div className="grid gap-6">
@@ -83,7 +97,7 @@ export const Generator = () => {
             placeholder="https://www.exemple.fr"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            aria-describedby={`${inputId}-help`}
+            aria-describedby={state.status === "error" ? `${inputId}-error ${inputId}-help` : `${inputId}-help`}
             aria-invalid={state.status === "error" ? true : undefined}
             className="h-14 flex-1 rounded-full border border-input bg-background px-6 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
@@ -124,11 +138,12 @@ export const Generator = () => {
           <p className="font-kz-mono text-kz-label text-kz-muted">
             {state.local
               ? `Navigateur distant indisponible : mesure de ${state.url} dans votre navigateur, sans les scripts du site…`
-              : `Ouverture de ${state.url} dans un navigateur, défilement, lecture des styles calculés…`}
+              : `Ouverture de ${state.url} dans un navigateur, défilement, lecture des styles calculés…`}{" "}
+            <span aria-hidden="true">{elapsed} s</span>
           </p>
         )}
         {state.status === "error" && (
-          <p role="alert" className="rounded-kz-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+          <p id={`${inputId}-error`} role="alert" className="rounded-kz-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
             {state.message}
           </p>
         )}
@@ -146,13 +161,17 @@ export const Generator = () => {
 const Result = ({ result }: { result: ExtractResult }) => {
   const { tokens, files } = result;
   const [tab, setTab] = useState<keyof GeneratedFiles>("DESIGN.md");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"idle" | "ok" | "failed">("idle");
   const host = tokens.name;
 
   const copy = async () => {
-    await navigator.clipboard.writeText(files[tab]);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
+    try {
+      await navigator.clipboard.writeText(files[tab]);
+      setCopied("ok");
+    } catch {
+      setCopied("failed");
+    }
+    setTimeout(() => setCopied("idle"), 2400);
   };
 
   return (
@@ -266,8 +285,8 @@ const Result = ({ result }: { result: ExtractResult }) => {
             <span className="font-kz-mono text-kz-label text-white/70">{fileName(host, tab)}</span>
             <div className="flex gap-2">
               <button type="button" onClick={copy} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 text-xs font-display font-semibold text-white hover:bg-white/20">
-                {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-                {copied ? "Copié" : "Copier"}
+                {copied === "ok" ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                <span aria-live="polite">{copied === "ok" ? "Copié" : copied === "failed" ? "Copie refusée : utilisez Télécharger" : "Copier"}</span>
               </button>
               <button
                 type="button"
