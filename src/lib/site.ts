@@ -1,5 +1,5 @@
 /** Constantes du projet et de l'éditeur (données publiques de Kayzen Web). */
-export const REPO_URL = "https://github.com/skyymar69-rgb/kayzen-design-md";
+export const REPO_URL = "https://github.com/kayzen-lyon/kayzen-design-md";
 export const SITE_NAME = "Kayzen DESIGN.md";
 
 export const EDITOR = {
