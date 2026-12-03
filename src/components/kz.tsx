@@ -39,14 +39,6 @@ export const KzEyebrow = ({ children, className }: { children: ReactNode; classN
   <p className={["kz-eyebrow", className].filter(Boolean).join(" ")}>{children}</p>
 );
 
-export const KzGridOverlay = () => (
-  <div className="kz-grid-overlay" aria-hidden="true">
-    {Array.from({ length: 12 }, (_, i) => (
-      <span key={i} />
-    ))}
-  </div>
-);
-
 export const KzSectionHead = ({ id, eyebrow, title, lede, wide }: { id: string; eyebrow: ReactNode; title: ReactNode; lede?: ReactNode; wide?: boolean }) => (
   <header className="grid gap-5">
     <KzEyebrow>{eyebrow}</KzEyebrow>

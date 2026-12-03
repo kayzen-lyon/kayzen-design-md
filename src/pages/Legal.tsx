@@ -7,7 +7,7 @@
  */
 import type { ReactNode } from "react";
 import { KzEyebrow } from "@/components/kz";
-import { EDITOR, HOST, REPO_URL } from "@/lib/site";
+import { EDITOR, HOST, REPO_URL, SITE_URL } from "@/lib/site";
 
 const UPDATED = "3 décembre 2026";
 
@@ -30,7 +30,7 @@ export const MentionsLegales = () => (
   <Page title="Mentions légales">
     <h2>Éditeur du site</h2>
     <p>
-      Le site {typeof window !== "undefined" ? window.location.host : ""} est édité par {EDITOR.director}, entrepreneur individuel exerçant sous le nom commercial {EDITOR.name}, {EDITOR.registeredOffice}, téléphone :{" "}
+      Le site {new URL(SITE_URL).host} est édité par {EDITOR.director}, entrepreneur individuel exerçant sous le nom commercial {EDITOR.name}, {EDITOR.registeredOffice}, téléphone :{" "}
       <a href={EDITOR.phoneHref}>{EDITOR.phone}</a>, adresse électronique : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
     </p>
     <ul>
@@ -88,6 +88,12 @@ export const Confidentialite = () => (
           <td>Limiter le nombre d'analyses par minute et protéger le service</td>
           <td>[base légale à confirmer par l'éditeur]</td>
           <td>Non enregistrée par l'éditeur ; journaux de l'hébergeur : [durée à confirmer]</td>
+        </tr>
+        <tr>
+          <td>Réglages d'accessibilité (taille du texte, contraste, police, animations, liens soulignés)</td>
+          <td>Appliquer les réglages choisis, à votre demande</td>
+          <td>Stockage strictement nécessaire au service demandé</td>
+          <td>Dans votre navigateur, jusqu'à ce que vous l'effaciez ou cliquiez sur « Rétablir les réglages »</td>
         </tr>
         <tr>
           <td>Choix du thème clair ou sombre</td>

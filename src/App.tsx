@@ -1,31 +1,35 @@
-import { useEffect, type ComponentType } from "react";
+import type { ComponentType } from "react";
 import { Layout } from "@/components/Layout";
+import { I18nProvider } from "@/i18n";
+import { splitPath } from "@/i18n/locales";
 import { Home } from "@/pages/Home";
 import { Confidentialite, MentionsLegales } from "@/pages/Legal";
+import { Api, Comparatif, Faq, Formats, Methode, NotFound, OpenSource } from "@/pages/Pages";
 
-const ROUTES: Record<string, { title: string; view: ComponentType }> = {
-  "/": { title: "Kayzen DESIGN.md · Générateur DESIGN.md gratuit et open source", view: Home },
-  "/mentions-legales": { title: "Mentions légales · Kayzen DESIGN.md", view: MentionsLegales },
-  "/confidentialite": { title: "Confidentialité · Kayzen DESIGN.md", view: Confidentialite },
+export const VIEWS: Record<string, ComponentType> = {
+  "/": Home,
+  "/formats": Formats,
+  "/methode": Methode,
+  "/api": Api,
+  "/comparatif": Comparatif,
+  "/faq": Faq,
+  "/open-source": OpenSource,
+};
+/** Textes légaux : en français seulement, la version qui fait foi. */
+export const LEGAL_VIEWS: Record<string, ComponentType> = {
+  "/mentions-legales": MentionsLegales,
+  "/confidentialite": Confidentialite,
 };
 
-export const App = () => {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  const route = ROUTES[path] ?? ROUTES["/"]!;
-  useEffect(() => {
-    document.title = route.title;
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${window.location.origin}${path}`;
-  }, [route, path]);
-  const View = route.view;
+/** `pathname` est fourni au prérendu ; dans le navigateur, on lit l'adresse. */
+export const App = ({ pathname }: { pathname?: string }) => {
+  const { locale, page } = splitPath(pathname ?? window.location.pathname);
+  const View = VIEWS[page] ?? (locale.code === "fr" ? LEGAL_VIEWS[page] : undefined) ?? NotFound;
   return (
-    <Layout>
-      <View />
-    </Layout>
+    <I18nProvider locale={locale} page={page}>
+      <Layout>
+        <View />
+      </Layout>
+    </I18nProvider>
   );
 };

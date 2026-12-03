@@ -6,6 +6,13 @@
       "match": "exact",
       "purpose": "user-preference",
       "justification": "Thème clair ou sombre choisi explicitement par le visiteur ; écrit seulement quand il clique sur le bouton de thème, jamais lu ni envoyé par le serveur."
+    },
+    {
+      "name": "kz-a11y",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Réglages d'accessibilité (taille du texte, contraste, police, animations, liens soulignés) choisis explicitement par le visiteur ; écrits seulement quand il change un réglage, jamais lus ni envoyés par le serveur."
     }
   ],
   "third_parties": []

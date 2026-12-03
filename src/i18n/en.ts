@@ -1,0 +1,388 @@
+import type { Dict } from "./fr";
+
+export const dictEn: Dict = {
+  meta: {
+    siteName: "Kayzen DESIGN.md",
+    pages: {
+      "/": {
+        title: "Free open source DESIGN.md generator · Kayzen DESIGN.md",
+        description:
+          "Free DESIGN.md generator: paste a public URL and get its design system, measured in a real browser, as DESIGN.md, CSS, Tailwind and DTCG tokens. No account.",
+      },
+      "/formats": {
+        title: "Formats: DESIGN.md, CSS, Tailwind, DTCG · Kayzen DESIGN.md",
+        description: "What each generated file contains, with a real excerpt: Google's DESIGN.md, CSS variables, Tailwind theme, DTCG tokens and Replica context.",
+      },
+      "/methode": {
+        title: "How the design system is measured · Kayzen DESIGN.md",
+        description: "Real browser, computed styles, four screen widths, deterministic analysis with no language model: how the tool measures a site and what it cannot see.",
+      },
+      "/api": {
+        title: "DESIGN.md API for AI agents and scripts · Kayzen DESIGN.md",
+        description: "Get a DESIGN.md in one request: GET /api/design.md or POST /api/extract, no key needed. curl examples, response format and limits.",
+      },
+      "/comparatif": {
+        title: "Free alternative to paid DESIGN.md generators · Kayzen DESIGN.md",
+        description: "Closed credit-based generators or an MIT tool with no account: a point-by-point comparison of price, format, exports and reproducibility.",
+      },
+      "/faq": {
+        title: "DESIGN.md and generator FAQ · Kayzen DESIGN.md",
+        description: "What a DESIGN.md is, how to use it with Claude, Cursor or Copilot, what data is kept, and why some values are missing.",
+      },
+      "/open-source": {
+        title: "MIT source code, contributing, self-hosting · Kayzen DESIGN.md",
+        description: "The generator is released under the MIT license. Read the code, report an issue, suggest an improvement or deploy your own instance on Cloudflare.",
+      },
+      "/mentions-legales": { title: "Legal notice · Kayzen DESIGN.md", description: "Publisher, host and license of the Kayzen DESIGN.md website." },
+      "/confidentialite": { title: "Privacy policy · Kayzen DESIGN.md", description: "Data processed by Kayzen DESIGN.md: the analyzed URL, a 7-day cache, no cookies and no analytics." },
+      "/404": { title: "Page not found · Kayzen DESIGN.md", description: "This address does not exist on Kayzen DESIGN.md." },
+    },
+  },
+
+  common: {
+    skip: "Skip to content",
+    newTab: " (new tab)",
+    home: "Kayzen DESIGN.md, home",
+    generate: "Generate a DESIGN.md",
+    readMore: "Learn more",
+    viewCode: "View the code",
+    breadcrumb: "Breadcrumb",
+  },
+
+  banner: {
+    label: "Announcement",
+    long: "Free and open source tool (MIT), no account or credits",
+    short: "Free, open source, no account",
+    cta: "View the code",
+  },
+
+  nav: {
+    label: "Main navigation",
+    explore: "Explore",
+    links: { formats: "Formats", method: "Method", api: "API", faq: "FAQ" },
+    cta: "Generate my file",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    darkTheme: "Dark theme",
+    github: "Source code on GitHub",
+  },
+
+  mega: {
+    label: "Explore the site",
+    tabs: {
+      tool: {
+        title: "The tool",
+        lede: "One URL, one file. Measured in a real browser.",
+        items: [
+          { label: "Generate a DESIGN.md", desc: "Paste a URL, get five files.", href: "/#generer" },
+          { label: "Examples to run", desc: "Stripe, Linear, Vercel, Kayzen: one click.", href: "/#exemples" },
+          { label: "Comparison", desc: "Against closed, paid generators.", href: "/comparatif" },
+        ],
+      },
+      formats: {
+        title: "Formats",
+        lede: "Five exports from the same measurement.",
+        items: [
+          { label: "DESIGN.md", desc: "Google's open format.", href: "/formats#design-md" },
+          { label: "CSS variables", desc: "A :root block ready to paste.", href: "/formats#css" },
+          { label: "Tailwind theme", desc: "To place under theme.extend.", href: "/formats#tailwind" },
+          { label: "DTCG tokens", desc: "Style Dictionary, Tokens Studio.", href: "/formats#dtcg" },
+          { label: "Replica context", desc: "For prototyping with Replica.", href: "/formats#replica" },
+        ],
+      },
+      resources: {
+        title: "Resources",
+        lede: "Understand the measurement and automate it.",
+        items: [
+          { label: "Measurement method", desc: "What is read, and what is not.", href: "/methode" },
+          { label: "API for agents", desc: "A DESIGN.md in one curl request.", href: "/api" },
+          { label: "Frequently asked questions", desc: "Usage, data, limits.", href: "/faq" },
+        ],
+      },
+      community: {
+        title: "Open source",
+        lede: "A shared tool, under the MIT license.",
+        items: [
+          { label: "Source code", desc: "Read, fork and audit it on GitHub.", href: "/open-source" },
+          { label: "Contribute", desc: "Report an issue, propose a fix.", href: "/open-source#contribuer" },
+          { label: "Self-host", desc: "Your own instance on Cloudflare.", href: "/open-source#heberger" },
+        ],
+      },
+    },
+    footerNote: "Free, no account, no cookies.",
+    footerCta: "Run an analysis",
+  },
+
+  language: {
+    trigger: (name: string) => `Language: ${name}. Change language`,
+    menu: "Choose a language",
+  },
+
+  a11y: {
+    open: "Accessibility options",
+    title: "Accessibility",
+    textSize: "Text size",
+    sizes: ["Normal", "Large", "Very large"],
+    decrease: "Decrease text size",
+    increase: "Increase text size",
+    highContrast: "High contrast",
+    readableFont: "Highly readable font",
+    reduceMotion: "Reduce motion",
+    underlineLinks: "Underline links",
+    reset: "Reset settings",
+  },
+
+  toTop: { label: "Back to top of page", progress: (p: number) => `${p}% of the page read` },
+
+  hero: {
+    eyebrow: "Open source DESIGN.md generator",
+    titleA: "A website's design system,",
+    titleB: "measured into one file.",
+    lede: "Paste a URL: the page opens in a real browser, its computed styles are read at four screen widths, and you leave with a DESIGN.md in Google's format, ready for Claude, Cursor or Copilot.",
+    proof: ["MIT license", "No account or credits", "5 formats", "WCAG contrast"],
+    replay: "Replay the animation",
+    demo: {
+      label: "Demo: a page is measured, then described in a DESIGN.md file",
+      steps: ["Open", "Measure", "Write"],
+      notes: ["Outfit 800 · −2.4 px", "#B7481F", "radius 9999 px", "spacing 8 px"],
+    },
+  },
+
+  gen: {
+    label: "URL of the site to analyze",
+    placeholder: "https://www.example.com",
+    submit: "Generate the DESIGN.md",
+    loading: "Measuring…",
+    paste: "Paste",
+    pasteLabel: "Paste the URL from the clipboard",
+    shortcut: "Shortcut: / key",
+    examples: "Examples:",
+    help: "One public page, measured at 4 screen widths. Allow 15 to 40 seconds.",
+    empty: "Enter the URL of a public page, for example https://www.example.com.",
+    remote: (url: string) => `Opening ${url} in a browser, scrolling, reading computed styles…`,
+    local: (url: string) => `Remote browser unavailable: measuring ${url} in your browser, without the site's scripts…`,
+    stages: ["Opening the page", "Reading styles", "Measuring at 4 widths", "Writing files"],
+    serverError: (code: number) => `The service could not analyze this page (code ${code}). Please try again shortly.`,
+    rateLimited: "Too many analyses in a short time. Try again in a minute.",
+    invalid: "This address isn't accepted: use the full address of a public page (https://…).",
+    unreadable: "Unreadable server response. Please try again shortly.",
+    failed: "Analysis failed.",
+    localTimeout: "The page took more than 30 seconds to load.",
+    localUnreadable: "Unreadable page.",
+    localEmpty: "The page shows almost nothing without JavaScript, so local mode cannot measure it. Try again tomorrow with the remote browser.",
+    result: {
+      eyebrow: "Result",
+      cached: "served from cache",
+      local: "measured in your browser",
+      counts: (c: number, t: number, k: number) => `${c} colors · ${t} text styles · ${k} components`,
+      download: "Download the DESIGN.md",
+      downloadAll: "Download all",
+      share: "Copy the link to this result",
+      shared: "Link copied",
+      colors: "Colors",
+      copyHex: (hex: string) => `Copy ${hex}`,
+      copiedHex: (hex: string) => `${hex} copied`,
+      typography: "Typography",
+      sample: "Sphinx of black quartz, judge my vow",
+      contrast: "WCAG contrast",
+      contrastCaption: "Contrast ratios of the measured colors",
+      pair: "Pair",
+      ratio: "Ratio",
+      aa: "AA",
+      pass: "Pass",
+      large: "Large text only",
+      fail: "Fail",
+      files: "Generated files",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Copy blocked: use Download",
+      dl: "Download",
+      gaps: "Limits of this measurement",
+      labels: { "DESIGN.md": "DESIGN.md", "tokens.css": "CSS variables", "tailwind.theme.js": "Tailwind theme", "tokens.json": "DTCG tokens", "DESIGN-SYSTEM.md": "Replica context" },
+    },
+  },
+
+  home: {
+    generator: { eyebrow: "Generate", title: "One URL, one file", lede: "The result appears here: color palette, type scale, contrast checks and the five files to copy or download." },
+    examples: { eyebrow: "Examples", title: "Try it on a well-known site", lede: "One click starts the analysis. A site already measured in the last 7 days appears instantly.", pause: "Pause scrolling", play: "Resume scrolling" },
+    stats: [
+      { value: 5, suffix: "", label: "formats exported from a single measurement" },
+      { value: 4, suffix: "", label: "screen widths measured, from 375 to 1440 px" },
+      { value: 0, suffix: " €", label: "forever, no account or card" },
+      { value: 7, suffix: " days", label: "of cache: a page already measured comes back right away" },
+    ],
+    bento: {
+      eyebrow: "Why this tool",
+      title: "What an AI agent cannot guess from a screenshot",
+      items: [
+        { title: "The real values", text: "Exact font, weight, letter spacing, radius, shadow: read from computed styles, not estimated from an image." },
+        { title: "Named roles", text: "primary, ink, canvas, hairline… each color gets a role, and components point to the tokens." },
+        { title: "Accessibility included", text: "Every text and background pair is checked against WCAG thresholds, and the result is written into the file." },
+        { title: "Reproducible", text: "No language model writes the values: the same page gives the same file, today and tomorrow." },
+        { title: "Honest about its limits", text: "What the measurement could not see is listed at the end of the file, under “Known gaps”." },
+      ],
+    },
+    next: {
+      eyebrow: "Go further",
+      title: "The file is only the beginning",
+      links: [
+        { label: "See what each format contains", href: "/formats" },
+        { label: "Understand the measurement method", href: "/methode" },
+        { label: "Automate with the API", href: "/api" },
+      ],
+    },
+  },
+
+  formats: {
+    eyebrow: "Formats",
+    title: "Five files from the same measurement",
+    lede: "Each export describes the same tokens in the language of the tool that will read them. The excerpts below are shortened.",
+    list: [
+      { id: "design-md", name: "DESIGN.md", file: "DESIGN.md", text: "The open format published by Google: a YAML header with the tokens (colors, typography, radii, spacing, components), followed by the prose that agents read: overview, colors, typography, layout, depth, shapes, components, accessibility, do's and don'ts, known limits.", use: "At the root of your project, for Claude Code, Cursor, Copilot or Gemini." },
+      { id: "css", name: "CSS variables", file: "tokens.css", text: "A :root block with colors, font families, sizes, radii, spacing and shadows, named as in the DESIGN.md.", use: "Paste it at the top of your stylesheet." },
+      { id: "tailwind", name: "Tailwind theme", file: "tailwind.theme.js", text: "An object to place under theme.extend: colors, families, type scale with line height and letter spacing, radii, spacing, shadows.", use: "Import it into tailwind.config." },
+      { id: "dtcg", name: "DTCG tokens", file: "tokens.json", text: "The W3C Design Tokens group format ($value, $type), readable by Style Dictionary, Tokens Studio and Figma plugins.", use: "A single source to generate your iOS, Android and web themes." },
+      { id: "replica", name: "Replica context", file: "DESIGN-SYSTEM.md", text: "A structured summary following the Replica method (GitHub): principles, tokens, components and rules, for prototyping in the measured style.", use: "In the local-context folder of a Replica starter." },
+    ],
+    useLabel: "Where to put it",
+    sample: "Excerpt",
+  },
+
+  method: {
+    eyebrow: "Method",
+    title: "Measured, not guessed",
+    lede: "A screenshot does not tell you the exact font, the letter spacing or a button's radius. The browser knows them down to the pixel.",
+    steps: [
+      { title: "Open the page", text: "A Chromium browser loads the page, scrolls to the bottom to trigger lazy-loaded content, then waits for fonts and images." },
+      { title: "Measure", text: "The computed styles of every visible element are read: headings, text, links, buttons, fields, cards, header and footer, plus the CSS variables in :root. The page is measured again at 375, 768, 1024 and 1440 px." },
+      { title: "Analyze", text: "Similar colors are grouped, each group gets a role based on its use (background, text, action, hairline), the type scale and spacing unit are inferred, and contrast ratios are calculated." },
+      { title: "Write", text: "Deterministic code produces the five files and links each component to the tokens. No language model: the same page gives the same file." },
+    ],
+    modes: {
+      title: "Two measurement modes",
+      remote: { title: "Remote browser", text: "The page is opened with its scripts in Cloudflare Browser Rendering. This is the most accurate mode. The result is cached for 7 days." },
+      local: { title: "Local mode", text: "When the remote browser's free quota runs out, the page is served without its scripts in an isolated area of your browser, which measures it. Stylesheets go through a relay. Limit: content built with JavaScript does not appear." },
+    },
+    limits: {
+      title: "What the measurement does not see",
+      items: [
+        "Hover, focus and error states: only the resting state is read.",
+        "Media queries in stylesheets from another domain, which the page cannot read.",
+        "Pages behind a login, and content that only appears after an action.",
+        "In local mode, everything the site's JavaScript builds.",
+      ],
+    },
+  },
+
+  api: {
+    eyebrow: "API",
+    title: "A DESIGN.md in one request",
+    lede: "The same engine as the interface, with no key or account. Useful for an AI agent, a build script or continuous integration.",
+    getTitle: "Get the file as text",
+    getText: "Returns the DESIGN.md as text/markdown. Ideal for writing it straight into a project.",
+    postTitle: "Get the tokens and the five files",
+    postText: "Returns a JSON object: tokens (the measured values), files (the five files) and cached.",
+    limitsTitle: "Limits",
+    limits: [
+      "6 analyses per minute per IP address.",
+      "A page already measured in the last 7 days is served from cache.",
+      "When the remote browser's daily quota runs out, the API returns 503 with fallback: \"local\": the analysis must then run in a browser, from the interface.",
+      "Public pages only: local, private or credential-bearing addresses are rejected.",
+    ],
+    agentTitle: "Instruction for your agent",
+    agentText: "Paste into the instructions for Claude, Cursor or Copilot:",
+    agentPrompt: "Before changing the interface, read DESIGN.md at the project root and follow its tokens (colors, typography, radii, spacing) and its “Do's and Don'ts” rules.",
+    terminal: "Terminal",
+  },
+
+  compare: {
+    eyebrow: "Comparison",
+    title: "A shared tool, not a subscription",
+    lede: "The most visible DESIGN.md generators are closed and billed per credit. This one is released under the MIT license for the community.",
+    caption: "Comparison between closed generators and Kayzen DESIGN.md",
+    head: ["Criterion", "Closed generators", "Kayzen DESIGN.md"],
+    rows: [
+      ["Price", "Paid credits per generation", "Free, no account limit"],
+      ["Source code", "Closed", "MIT: read it, modify it, host it"],
+      ["Account", "Sign-up required", "None"],
+      ["Format", "Tool-specific Markdown", "Google's DESIGN.md (YAML + prose)"],
+      ["Exports", "Depends on the plan", "DESIGN.md, CSS, Tailwind, DTCG, Replica"],
+      ["Accessibility", "Varies", "WCAG contrast calculated in the file"],
+      ["Writing", "Language model", "Deterministic and reproducible"],
+      ["API", "Depends on the plan", "Open, no key"],
+    ],
+    note: "Comparison based on the public plans of closed generators at the time of publication. If something has changed, please report it on GitHub.",
+  },
+
+  faq: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    items: [
+      { q: "What is a DESIGN.md file?", a: "A text file that describes a design system for AI agents: the tokens (colors, typography, radii, spacing, components) in YAML, followed by guidelines in Markdown. The format is published by Google under the Apache-2.0 license." },
+      { q: "Is it really free?", a: "Yes. The service runs on Cloudflare's free tier. When the remote browser's daily quota runs out, the measurement happens in your browser, also for free. You can also deploy your own instance." },
+      { q: "How do I use it with Claude, Cursor or Copilot?", a: "Place the file at the root of the project under the name DESIGN.md and ask the agent to follow it before any interface change. The API page provides a ready-to-paste instruction." },
+      { q: "What data is kept?", a: "The analyzed URL and the result are cached for 7 days to avoid launching a browser again. No account, no cookies, no analytics." },
+      { q: "Why are some values missing?", a: "Only the resting state of each element is measured: hover, focus and error states are not. Stylesheets from another domain do not expose their media queries. These limits are written at the end of the file, under “Known gaps”." },
+      { q: "Can I analyze any website?", a: "Only public pages, one at a time, as a visitor would. Local or private addresses are rejected. The file describes a style: it grants no rights to the site's brand, logo or content." },
+      { q: "How is this different from a screenshot sent to an AI?", a: "An image does not give the exact font, letter spacing, radii or precise color values. Here, the values are read in the browser, then checked (contrast) before being written." },
+      { q: "Does the result change from one analysis to the next?", a: "No, as long as the site does not change: the analysis is deterministic. Only the extraction date varies." },
+    ],
+    more: "Another question?",
+    moreCta: "Start a discussion on GitHub",
+  },
+
+  oss: {
+    eyebrow: "Open source",
+    title: "The code is yours",
+    lede: "Kayzen DESIGN.md is released under the MIT license. Use it, audit it, improve it, host it: the only condition is to keep the license notice.",
+    contribute: {
+      title: "Contribute",
+      items: [
+        { label: "Report an issue", text: "A wrong value, a badly measured site: open an issue with the analyzed URL.", href: "/issues" },
+        { label: "Suggest an improvement", text: "Fork, fix, open a pull request. The engine tests run with npm test.", href: "/pulls" },
+      ],
+    },
+    host: {
+      title: "Host your own instance",
+      text: "The project fits in one Cloudflare Worker: static interface, API, KV cache and Browser Rendering. Allow five minutes.",
+    },
+    stack: { title: "What runs the tool", items: ["Vite, React, TypeScript, Tailwind", "Cloudflare Workers and Static Assets", "Browser Rendering (Chromium)", "KV for caching, Rate Limiting"] },
+    license: "The Kayzen name and logo, as well as the fonts, are not covered by the MIT license: see NOTICE.md.",
+  },
+
+  footer: {
+    about: "Measure the design system of any public website and get a DESIGN.md file ready for your AI agents. Free, no account, under the MIT license.",
+    groups: {
+      tool: "Tool",
+      resources: "Resources",
+      info: "Information",
+    },
+    links: {
+      generate: "Generate a DESIGN.md",
+      formats: "Export formats",
+      compare: "Comparison",
+      method: "Measurement method",
+      api: "API for agents",
+      faq: "Frequently asked questions",
+      oss: "Open source",
+      issues: "Report an issue",
+      spec: "DESIGN.md format (Google)",
+      legal: "Legal notice",
+      privacy: "Privacy",
+      agency: "Kayzen Web, agency in Lyon",
+    },
+    rights: (y: number) => `© ${y} Kayzen Web. Code under the MIT license. The DESIGN.md format is published by Google under the Apache-2.0 license.`,
+    independent: "Independent project, not affiliated with commercial generators.",
+  },
+
+  notFound: {
+    eyebrow: "Error 404",
+    title: "This page does not exist",
+    text: "The address may be mistyped, or the page may have moved.",
+    cta: "Back to home",
+  },
+
+  legal: {
+    onlyFr: "The legal text below is available in French only; the French version is the legally binding one.",
+  },
+};

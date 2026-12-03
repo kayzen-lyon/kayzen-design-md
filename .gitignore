@@ -6,3 +6,5 @@ dist/
 .dev.vars
 *.log
 compliance/reports/
+dist-ssr/
+.claude/
