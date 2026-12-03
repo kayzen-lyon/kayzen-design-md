@@ -1,0 +1,659 @@
+/* =====================================================================
+   Accueil (refonte, direction A). Jetons : src/design (variables --kz-*).
+   Chaque bloc « MOUVEMENT » part de l'état FINAL par défaut : prérendu,
+   sans JS et mouvement réduit montent un contenu complet et lisible.
+   Fichier importé par pages/Index.tsx (chunk de l'accueil), hors couches
+   Tailwind : `@layer components` n'y est pas disponible.
+   ===================================================================== */
+
+/* ================= HERO ============================================ */
+.kz-hero, .kz-hero-sticky { position: relative; }
+.kz-hero-stage {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  padding-block: clamp(32px, 6vw, 72px) 56px;
+}
+.kz-hero-copy, .kz-hero-visual { position: relative; }
+.kz-hero-title {
+  margin-top: 20px;
+  font-family: var(--kz-font-display);
+  text-wrap: balance;
+}
+.kz-hero-title-2 { font-weight: 300; color: var(--kz-fg-muted); }
+.kz-hero-lede { margin-top: 24px; max-width: 54ch; color: var(--kz-fg-muted); text-wrap: pretty; }
+.kz-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.kz-hero-proof {
+  display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px;
+  font: 500 0.8125rem/1.5 var(--kz-font-mono); color: var(--kz-fg-muted);
+}
+.kz-hero-proof li { display: flex; align-items: center; gap: 8px; }
+.kz-hero-proof li::before { content: ""; width: 5px; height: 5px; background: var(--kz-line-strong); }
+@media (min-width: 1024px) {
+  .kz-hero-stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--kz-col-gap);
+    align-items: center;
+    align-content: center;
+    min-height: calc(100vh - var(--topbanner-h, 0px) - var(--header-h, 72px));
+    min-height: calc(100dvh - var(--topbanner-h, 0px) - var(--header-h, 72px));
+    padding-block: 24px 40px;
+  }
+  .kz-hero-copy { grid-column: 1 / span 7; }
+  .kz-hero-visual { grid-column: 8 / span 5; }
+}
+
+/* ================= MAQUETTE QUI SE CONSTRUIT ======================= */
+.kz-build { margin: 0; }
+.kz-build-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--kz-r-lg);
+  background: var(--kz-ink-raised);
+  box-shadow:
+    0 0 0 1px var(--kz-line),
+    0 1px 1px rgb(0 0 0 / 0.2),
+    0 12px 24px -8px rgb(0 0 0 / 0.35),
+    0 40px 80px -24px rgb(0 0 0 / 0.5);
+}
+/* Repères de coupe aux coins, comme sur un tirage. */
+.kz-build-frame::before, .kz-build-frame::after {
+  content: ""; position: absolute; z-index: 2; width: 10px; height: 10px; pointer-events: none;
+  border: 0 solid var(--kz-signal);
+}
+.kz-build-frame::before { top: 5px; left: 5px; border-width: 1px 0 0 1px; }
+.kz-build-frame::after { bottom: 5px; right: 5px; border-width: 0 1px 1px 0; }
+.kz-build-bar {
+  display: flex; align-items: center; height: 30px; padding-inline: 14px;
+  box-shadow: inset 0 -1px 0 rgb(238 241 245 / 0.08);
+  font: 500 0.6875rem/1 var(--kz-font-mono); color: var(--kz-on-ink-muted);
+}
+.kz-build-screen {
+  position: relative; overflow: hidden;
+  aspect-ratio: 840 / 590;
+  background: #1b3024; /* fond de la capture, pour qu'aucun blanc ne clignote */
+}
+.kz-build-shot {
+  position: absolute; top: 0; left: -35.714%;
+  width: 171.43%; max-width: none; height: auto;
+}
+.kz-build-plan {
+  position: absolute; inset: 0;
+  background-color: var(--kz-plan);
+  background-image:
+    linear-gradient(rgb(156 201 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(156 201 255 / 0.07) 1px, transparent 1px);
+  background-size: 21px 21px;
+  clip-path: inset(0 0 0 100%);
+}
+.kz-build-wf { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kz-build-fill rect { fill: rgb(156 201 255 / 0.07); }
+.kz-build-fill rect[data-kind="media"] { fill: rgb(156 201 255 / 0.13); }
+.kz-build-fill rect[data-kind="text"] { fill: rgb(156 201 255 / 0.24); }
+.kz-build-lines rect, .kz-build-lines path {
+  fill: none; stroke: rgb(156 201 255 / 0.85); stroke-width: 1.3;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+}
+.kz-build-lines path { opacity: 0.55; }
+.kz-build-note {
+  position: absolute; transform: translateY(-100%);
+  padding: 2px 6px; border-radius: var(--kz-r-xs);
+  font: 500 0.625rem/1.3 var(--kz-font-mono); white-space: nowrap;
+  color: var(--kz-plan-line); background: var(--kz-plan);
+  box-shadow: inset 0 0 0 1px rgb(156 201 255 / 0.35);
+}
+@media (max-width: 599px) { .kz-build-note:not([data-wide]) { display: none; } }
+.kz-build-scan { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.kz-build-scan::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2px;
+  background: var(--kz-signal);
+  box-shadow: 0 0 18px 1px rgb(255 106 61 / 0.55);
+}
+.kz-build-scores {
+  /* Toujours sur la capture sombre : surface encre, quel que soit le thème. */
+  --kz-fg: var(--kz-on-ink);
+  --kz-fg-muted: var(--kz-on-ink-muted);
+  --kz-score-good: #0cce6b;
+  --kz-score-average: #ffa400;
+  position: absolute; right: 3%; bottom: 4%;
+  display: flex; gap: 10px; padding: 8px 10px 7px;
+  border-radius: var(--kz-r-md);
+  background: rgb(10 17 26 / 0.9);
+  box-shadow: 0 0 0 1px rgb(238 241 245 / 0.1), 0 8px 24px -8px rgb(0 0 0 / 0.6);
+}
+.kz-build-caption { margin-top: 18px; display: grid; gap: 12px; }
+.kz-build-steps {
+  display: flex; flex-wrap: wrap; gap: 6px 22px;
+  font: 500 0.75rem/1.4 var(--kz-font-mono); color: var(--kz-fg-muted);
+}
+.kz-build-step[data-last] { color: var(--kz-fg); }
+.kz-build-step-n { color: var(--kz-accent-text); }
+.kz-build-progress { display: block; height: 1px; background: var(--kz-signal); transform-origin: 0 50%; }
+.kz-build-credit { font-size: 0.8125rem; color: var(--kz-fg-muted); text-wrap: pretty; }
+.kz-build-credit a { color: var(--kz-fg); text-underline-offset: 3px; }
+.kz-build-credit a:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+
+/* ================= GRILLE « PLAN » DU HERO ========================= */
+.kz-hero .kz-grid-overlay { z-index: 0; }
+
+/* ---------- MOUVEMENT de la maquette ------------------------------------ */
+@keyframes kz-draw { from { stroke-dashoffset: 1; } }
+@keyframes kz-fade-in { from { opacity: 0; } }
+@keyframes kz-wipe-plan { from { clip-path: inset(0 0 0 0); } }
+@keyframes kz-scan {
+  0%   { transform: translateX(-100%); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes kz-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes kz-step-on { from, to { color: var(--kz-fg); } }
+@keyframes kz-step-off { from, to { color: var(--kz-fg-muted); } }
+@keyframes kz-grow-x { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Lecture automatique (repli universel) : la séquence se joue une fois
+        au chargement. */
+  .kz-build { --T: var(--kz-dur-build); --T0: 400ms; }
+  .kz-build :is(.kz-anim, .kz-gauge-arc, .kz-gauge) {
+    animation-duration: calc((var(--t1) - var(--t0)) * var(--T));
+    animation-delay: calc(var(--t0) * var(--T) + var(--T0));
+    animation-fill-mode: both;
+    animation-timing-function: var(--kz-ease-in-out);
+  }
+  .kz-build .kz-build-lines .kz-anim { animation-name: kz-draw; }
+  .kz-build .kz-build-fill { animation-name: kz-fade-in; }
+  .kz-build .kz-build-plan { animation-name: kz-wipe-plan; }
+  .kz-build .kz-build-scan { animation-name: kz-scan; }
+  .kz-build .kz-build-scores { animation-name: kz-rise; animation-timing-function: var(--kz-ease-out); }
+  .kz-build .kz-gauge-arc { animation-name: kz-arc-up; animation-timing-function: var(--kz-ease-out); }
+  .kz-build .kz-gauge { animation-name: kz-count-up; animation-timing-function: var(--kz-ease-out); }
+  .kz-build .kz-build-step { animation-name: kz-step-on; animation-fill-mode: none; }
+  .kz-build .kz-build-step[data-last] { animation-name: kz-step-off; }
+  .kz-build .kz-build-progress { animation-name: kz-grow-x; animation-timing-function: linear; }
+
+  @supports (animation-timeline: view()) {
+    /* 2. Écrans étroits : la maquette se construit pendant qu'elle traverse
+          l'écran (fenêtre « cover 10 % → 60 % »), sans épinglage. */
+    .kz-build { view-timeline: --kz-mock block; }
+    .kz-build :is(.kz-anim:not(.kz-build-lines .kz-anim), .kz-gauge-arc, .kz-gauge) {
+      animation-timeline: --kz-mock;
+      animation-range:
+        cover calc(10% + var(--t0) * 50%)
+        cover calc(10% + var(--t1) * 50%);
+      animation-duration: auto;
+      animation-delay: 0s;
+    }
+    .kz-build .kz-build-lines .kz-anim {
+      animation-timeline: --kz-mock;
+      animation-range: entry 0% entry 100%;
+      animation-duration: auto;
+      animation-delay: 0s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    /* 3. Grand écran : la scène du hero est épinglée et le défilement pilote
+          maquette → code → en ligne. Le tracé reste une entrée minutée. */
+    .kz-hero[data-stage] { view-timeline: --kz-stage block; height: 240vh; }
+    .kz-hero[data-stage] > .kz-hero-sticky {
+      position: sticky;
+      top: calc(var(--topbanner-h, 0px) + var(--header-h, 72px));
+    }
+    .kz-hero[data-stage] .kz-build :is(.kz-anim:not(.kz-build-lines .kz-anim), .kz-gauge-arc, .kz-gauge) {
+      animation-timeline: --kz-stage;
+      animation-range:
+        contain calc(var(--s0) * 100%)
+        contain calc(var(--s1) * 100%);
+      animation-timing-function: linear;
+    }
+    .kz-hero[data-stage] .kz-build :is(.kz-gauge-arc, .kz-gauge) { animation-timing-function: var(--kz-ease-out); }
+    .kz-hero[data-stage] .kz-build .kz-build-lines .kz-anim {
+      animation-timeline: auto;
+      animation-range: normal;
+      animation-duration: calc((var(--t1) - var(--t0)) * var(--T));
+      animation-delay: calc(var(--t0) * var(--T) + var(--T0));
+      animation-timing-function: var(--kz-ease-in-out);
+    }
+  }
+}
+
+/* ================= BANDE DE PREUVES ================================== */
+.kz-proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+.kz-proof-item { display: grid; align-content: start; gap: 16px; }
+.kz-proof-item dt { font: 500 0.75rem/1.4 var(--kz-font-mono); color: var(--kz-fg-muted); }
+.kz-proof-item dd { display: grid; justify-items: start; gap: 12px; margin: 0; }
+.kz-proof-lead { grid-column: 1 / -1; }
+.kz-proof-big {
+  font: 600 clamp(4.5rem, 9vw, 8.5rem) / 0.85 var(--kz-font-display);
+  letter-spacing: -0.05em;
+}
+.kz-proof-note { font-size: 0.875rem; color: var(--kz-fg-muted); max-width: 28ch; text-wrap: pretty; }
+.kz-proof-note strong { color: var(--kz-fg); font-weight: 600; }
+@media (min-width: 1024px) {
+  .kz-proof-grid { grid-template-columns: 1.4fr repeat(3, 1fr); gap: 0; }
+  .kz-proof-lead { grid-column: auto; }
+  .kz-proof-item { padding-inline: 28px; box-shadow: inset 1px 0 0 var(--kz-line); }
+  .kz-proof-lead { padding-left: 0; box-shadow: none; }
+}
+/* Cascade courte : 60 ms entre les mesures. */
+.kz-proof-item:nth-child(2) .kz-gauge, .kz-proof-item:nth-child(2) .kz-gauge-arc { animation-delay: 60ms; }
+.kz-proof-item:nth-child(3) .kz-gauge, .kz-proof-item:nth-child(3) .kz-gauge-arc { animation-delay: 120ms; }
+.kz-proof-item:nth-child(4) .kz-gauge, .kz-proof-item:nth-child(4) .kz-gauge-arc { animation-delay: 180ms; }
+
+/* ================= INDEX DES SERVICES ================================ */
+.kz-services { display: grid; gap: 40px; padding-top: clamp(56px, 8vw, 96px); box-shadow: inset 0 1px 0 var(--kz-line); }
+.kz-services-list { display: grid; }
+.kz-services-group {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 8px 16px;
+  padding-block: 22px;
+  box-shadow: inset 0 -1px 0 var(--kz-line);
+}
+.kz-services-group:first-child { box-shadow: inset 0 1px 0 var(--kz-line), inset 0 -1px 0 var(--kz-line); }
+.kz-services-n { font: 500 0.75rem/2 var(--kz-font-mono); color: var(--kz-accent-text); }
+.kz-services-items {
+  grid-column: 2;
+  display: flex; flex-wrap: wrap; gap: 6px 20px;
+  font: 500 0.8125rem/1.6 var(--kz-font-mono);
+}
+.kz-services-items a {
+  color: var(--kz-fg-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color var(--kz-dur-ui) ease, text-decoration-color var(--kz-dur-ui) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kz-services-items a:hover { color: var(--kz-fg); text-decoration-color: var(--kz-accent-text); }
+}
+@media (min-width: 1024px) {
+  .kz-services-group { grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; }
+  .kz-services-items { grid-column: 3; justify-content: flex-end; }
+}
+
+/* ================= MÉTHODE (défilement horizontal épinglé) ============ */
+.kz-method { padding-block: var(--kz-section-y); }
+.kz-method-sticky { display: grid; gap: 48px; }
+.kz-method-head { display: grid; gap: 28px; }
+.kz-method-progress { display: none; height: 1px; background: var(--kz-line-strong); }
+.kz-method-bar { display: block; height: 100%; background: var(--kz-signal); transform-origin: 0 50%; }
+.kz-method-viewport { container-type: inline-size; }
+.kz-method-track {
+  display: grid;
+  gap: 16px;
+  max-width: var(--kz-max);
+  margin-inline: auto;
+  padding-inline: var(--kz-gutter);
+}
+.kz-method-step {
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--kz-r-lg);
+  background: var(--kz-raised);
+  box-shadow: 0 0 0 1px var(--kz-line), 0 1px 2px rgb(var(--kz-shadow-rgb) / 0.12);
+}
+.kz-method-n {
+  font: 600 clamp(4.5rem, 10vw, 9rem) / 0.8 var(--kz-font-display);
+  letter-spacing: -0.06em;
+  color: var(--kz-accent-text);
+}
+.kz-method-notes {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+  font: 500 0.6875rem/1 var(--kz-font-mono); color: var(--kz-fg-muted);
+}
+.kz-method-notes li {
+  padding: 6px 8px; border-radius: var(--kz-r-xs);
+  box-shadow: inset 0 0 0 1px var(--kz-line-strong);
+}
+@media (min-width: 768px) {
+  .kz-method-step { grid-template-columns: auto 1fr; align-items: start; gap: 40px; }
+}
+
+@keyframes kz-track { to { transform: translateX(calc(-100% + 100cqw)); } }
+@keyframes kz-outline-fill { from, to { color: var(--kz-accent-text); -webkit-text-stroke-color: transparent; } }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) and (container-type: inline-size) {
+    .kz-method[data-hscroll] { view-timeline: --kz-method block; height: 300vh; padding-block: 0; }
+    .kz-method[data-hscroll] > .kz-method-sticky {
+      position: sticky;
+      top: calc(var(--topbanner-h, 0px) + var(--header-h, 72px));
+      height: calc(100dvh - var(--topbanner-h, 0px) - var(--header-h, 72px));
+      align-content: center;
+      overflow: clip;
+      gap: 40px;
+    }
+    .kz-method[data-hscroll] .kz-method-progress { display: block; }
+    .kz-method[data-hscroll] .kz-method-bar {
+      animation: kz-grow-x linear both;
+      animation-timeline: --kz-method;
+      animation-range: contain 0% contain 100%;
+    }
+    .kz-method[data-hscroll] .kz-method-track {
+      display: flex;
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      gap: 24px;
+      padding-inline: max(var(--kz-gutter), calc((100cqw - var(--kz-max)) / 2 + var(--kz-gutter)));
+      animation: kz-track linear both;
+      animation-timeline: --kz-method;
+      animation-range: contain 8% contain 92%;
+    }
+    .kz-method[data-hscroll] .kz-method-step { width: min(64cqw, 860px); min-height: 360px; }
+    /* Numéro en contour, qui se remplit quand son étape est au centre. */
+    .kz-method[data-hscroll] .kz-method-n {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--kz-line-strong);
+      animation: kz-outline-fill linear both;
+      animation-timeline: --kz-method;
+      animation-fill-mode: none;
+      animation-range:
+        contain calc(8% + var(--i) * 28%)
+        contain calc(8% + (var(--i) + 1) * 28%);
+    }
+  }
+}
+
+/* ================= RÉALISATIONS ======================================= */
+.kz-work-grid { display: grid; gap: 40px 24px; margin-top: clamp(40px, 6vw, 72px); }
+@media (min-width: 768px) {
+  .kz-work-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  /* Rythme éditorial : 7/5 puis 5/7, le second de chaque ligne décalé. */
+  .kz-work-item:nth-child(4n + 1), .kz-work-item:nth-child(4n + 4) { grid-column: span 7; }
+  .kz-work-item:nth-child(4n + 2), .kz-work-item:nth-child(4n + 3) { grid-column: span 5; }
+  .kz-work-item:nth-child(even) { margin-top: 72px; }
+}
+.kz-work-card { display: grid; gap: 20px; color: inherit; text-decoration: none; border-radius: var(--kz-r-lg); }
+.kz-work-visual {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--kz-r-lg);
+  background: var(--kz-sunken);
+  box-shadow: 0 0 0 1px var(--kz-line);
+}
+.kz-work-visual img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top;
+  transition: transform var(--kz-dur-section) var(--kz-ease-out);
+}
+.kz-work-body { display: grid; gap: 10px; }
+/* Scores publiés, en surimpression mono. */
+.kz-work-scores {
+  position: absolute; left: 12px; bottom: 12px; margin: 0;
+  display: flex; gap: 2px;
+  border-radius: var(--kz-r-sm); overflow: hidden;
+  font: 500 0.6875rem/1 var(--kz-font-mono);
+  background: rgb(10 17 26 / 0.92);
+  color: var(--kz-on-ink);
+}
+.kz-work-scores > div { display: grid; gap: 4px; padding: 7px 10px; }
+.kz-work-scores dt { color: var(--kz-on-ink-muted); }
+.kz-work-scores dd { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.kz-work-scores [data-band="good"] dd { color: #0cce6b; }
+.kz-work-scores [data-band="average"] dd { color: #ffa400; }
+.kz-work-scores [data-band="poor"] dd { color: #ff4e42; }
+@media (hover: hover) and (pointer: fine) {
+  .kz-work-scores {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--kz-dur-reveal) var(--kz-ease-out);
+  }
+  .kz-work-card:is(:hover, :focus-visible) .kz-work-scores { clip-path: inset(0 0 0 0); }
+  .kz-work-card:hover .kz-work-visual img { transform: scale(1.025); }
+  .kz-work-card:hover .kz-link-arrow { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-work-visual img, .kz-work-scores { transition: none; }
+  .kz-work-card:hover .kz-work-visual img { transform: none; }
+}
+
+/* ================= STUDIO PRODUITS ==================================== */
+.kz-studio-grid { display: grid; gap: 20px; margin-top: clamp(40px, 6vw, 72px); }
+@media (min-width: 900px) { .kz-studio-grid { grid-template-columns: 1fr 1fr; } }
+.kz-studio-card {
+  --kz-r-outer: var(--kz-r-lg);
+  --kz-pad: 8px;
+  display: grid; align-content: start; gap: 24px;
+  padding: var(--kz-pad) var(--kz-pad) 28px;
+  border-radius: var(--kz-r-outer);
+  background: var(--kz-raised);
+  box-shadow: 0 0 0 1px var(--kz-line), 0 1px 2px rgb(var(--kz-shadow-rgb) / 0.12);
+}
+.kz-studio-demo {
+  border-radius: max(0px, calc(var(--kz-r-outer) - var(--kz-pad)));
+  overflow: hidden;
+}
+.kz-studio-body { display: grid; gap: 14px; padding-inline: 20px; }
+.kz-studio-chips { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.6875rem/1 var(--kz-font-mono); color: var(--kz-fg-muted); }
+.kz-studio-chips li { padding: 6px 8px; border-radius: var(--kz-r-xs); box-shadow: inset 0 0 0 1px var(--kz-line-strong); }
+.kz-studio-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 6px; }
+
+/* ---------- socle commun des démos (toujours sur encre) ------------- */
+.kz-demo {
+  --row: 26px;
+  position: relative;
+  height: 224px;
+  padding: 18px 20px;
+  overflow: hidden;
+  background-color: var(--kz-plan);
+  background-image:
+    linear-gradient(rgb(156 201 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(156 201 255 / 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: var(--kz-on-ink);
+  font: 500 0.75rem/1 var(--kz-font-mono);
+}
+
+/* Nexus : votre site remonte en tête ; les moteurs s'allument. */
+.kz-demo-query {
+  height: 30px; display: flex; align-items: center; padding-inline: 12px;
+  border-radius: 15px; background: rgb(238 241 245 / 0.08); color: var(--kz-on-ink-muted);
+}
+.kz-demo-ranks { position: relative; display: grid; grid-auto-rows: var(--row); margin-top: 14px; }
+.kz-demo-ranks li {
+  display: flex; align-items: center; padding-inline: 10px; border-radius: 4px;
+  color: var(--kz-on-ink-muted); transform: translateY(var(--row));
+}
+.kz-demo-ranks li.kz-demo-you {
+  color: var(--kz-ink); background: var(--kz-signal); font-weight: 600;
+  transform: translateY(calc(var(--row) * -3));
+}
+.kz-demo-engines { position: absolute; left: 20px; right: 20px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+.kz-demo-engines span {
+  padding: 5px 8px; border-radius: 4px; font-size: 0.625rem;
+  box-shadow: inset 0 0 0 1px var(--kz-signal); color: var(--kz-on-ink);
+}
+
+/* Sentinel : balayage des requêtes, une faille prouvée. */
+.kz-demo-sentinel { display: grid; align-content: start; gap: 6px; }
+.kz-demo-req {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 22px; padding-inline: 10px; border-radius: 4px;
+  color: var(--kz-on-ink-muted); background: rgb(238 241 245 / 0.04);
+}
+.kz-demo-req[data-hit] { color: var(--kz-on-ink); box-shadow: inset 2px 0 0 #ff4e42; background: rgb(255 78 66 / 0.12); }
+.kz-demo-req b { font-weight: 600; color: #0cce6b; }
+.kz-demo-sweep {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: var(--kz-signal); box-shadow: 0 0 14px rgb(255 106 61 / 0.6);
+  opacity: 0;
+}
+
+/* Konsent : des cookies déposés avant l'accord. */
+.kz-demo-banner {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 6px; background: rgb(238 241 245 / 0.08); color: var(--kz-on-ink-muted);
+}
+.kz-demo-banner i { font-style: normal; padding: 5px 8px; border-radius: 4px; background: rgb(238 241 245 / 0.14); color: var(--kz-on-ink); }
+.kz-demo-cookies { display: grid; gap: 6px; margin-top: 14px; }
+.kz-demo-cookies li {
+  display: flex; justify-content: space-between; height: 24px; align-items: center; padding-inline: 10px;
+  border-radius: 4px; background: rgb(238 241 245 / 0.04); color: var(--kz-on-ink-muted);
+}
+.kz-demo-cookies li[data-bad] { color: var(--kz-on-ink); box-shadow: inset 2px 0 0 #ff4e42; }
+.kz-demo-cookies li[data-bad] span:last-child { color: #ff4e42; }
+
+/* Konforme : un contraste corrigé, le focus qui parcourt la navigation. */
+.kz-demo-konforme { display: grid; align-content: space-between; }
+.kz-demo-contrast { display: flex; align-items: baseline; gap: 16px; }
+.kz-demo-aa { font: 600 2.75rem/1 var(--kz-font-display); color: var(--kz-on-ink); }
+.kz-demo-ratio { font-size: 0.875rem; color: #0cce6b; }
+.kz-demo-ratio-n::before { content: "4,8"; }
+.kz-demo-focus { position: relative; display: flex; gap: 8px; }
+.kz-demo-focus span { width: 30%; padding: 8px 0; text-align: center; border-radius: 4px; background: rgb(238 241 245 / 0.06); color: var(--kz-on-ink-muted); }
+.kz-demo-ring {
+  position: absolute; left: 0; top: 0; width: 30%; height: 100%;
+  border-radius: 4px; box-shadow: 0 0 0 2px var(--kz-signal);
+  transform: translateX(calc(200% + 16px));
+}
+
+/* Boucles : 6 s, uniquement à l'écran (data-playing), jamais en mouvement
+   réduit. Chaque boucle commence ET finit sur l'image de repos (le résultat). */
+@keyframes kz-rank-you {
+  0%, 10% { transform: translateY(calc(var(--row) * -3)); opacity: 1; }
+  14% { opacity: 0; }
+  18% { transform: translateY(0); opacity: 1; }
+  38% { transform: translateY(0); }
+  62%, 100% { transform: translateY(calc(var(--row) * -3)); }
+}
+@keyframes kz-rank-other {
+  0%, 10% { transform: translateY(var(--row)); opacity: 1; }
+  14% { opacity: 0; }
+  18% { transform: translateY(0); opacity: 1; }
+  38% { transform: translateY(0); }
+  62%, 100% { transform: translateY(var(--row)); }
+}
+@keyframes kz-engine {
+  0%, 10% { opacity: 1; }
+  16%, 66% { opacity: 0.25; }
+  74%, 100% { opacity: 1; }
+}
+@keyframes kz-sweep {
+  0%, 8% { transform: translateY(0); opacity: 0; }
+  12% { opacity: 1; }
+  60% { transform: translateY(140px); opacity: 1; }
+  66%, 100% { transform: translateY(140px); opacity: 0; }
+}
+@keyframes kz-hit {
+  0%, 8% { opacity: 1; }
+  12%, 44% { opacity: 0.35; }
+  50%, 100% { opacity: 1; }
+}
+@keyframes kz-cookie {
+  0%, 8% { opacity: 1; transform: none; }
+  12%, 22% { opacity: 0; transform: translateY(6px); }
+  32%, 100% { opacity: 1; transform: none; }
+}
+@keyframes kz-ring {
+  0%, 10% { transform: translateX(calc(200% + 16px)); }
+  16%, 36% { transform: translateX(0); }
+  44%, 60% { transform: translateX(calc(100% + 8px)); }
+  68%, 100% { transform: translateX(calc(200% + 16px)); }
+}
+@keyframes kz-contrast-fix {
+  0%, 10% { opacity: 1; }
+  16%, 44% { opacity: 0.32; }
+  56%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kz-loop .kz-demo-ranks li.kz-demo-you { animation: kz-rank-you 6s var(--kz-ease-in-out) infinite; }
+  .kz-loop .kz-demo-ranks li:not(.kz-demo-you) { animation: kz-rank-other 6s var(--kz-ease-in-out) infinite; }
+  .kz-loop .kz-demo-engines span { animation: kz-engine 6s linear infinite; animation-delay: calc(var(--e) * 120ms); }
+  .kz-loop .kz-demo-sweep { animation: kz-sweep 6s linear infinite; }
+  .kz-loop .kz-demo-req[data-hit] { animation: kz-hit 6s linear infinite; }
+  .kz-loop .kz-demo-cookies li { animation: kz-cookie 6s var(--kz-ease-out) infinite; animation-delay: calc(var(--c) * 140ms); }
+  .kz-loop .kz-demo-ring { animation: kz-ring 6s var(--kz-ease-in-out) infinite; }
+  .kz-loop .kz-demo-contrast { animation: kz-contrast-fix 6s linear infinite; }
+  /* !important : le raccourci `animation` des règles ci-dessus, plus
+     spécifiques, remettrait sinon l'état à « running ». */
+  .kz-loop:not([data-playing="true"]) * { animation-play-state: paused !important; }
+}
+
+/* ================= CONFIGURATEUR ===================================== */
+.kz-quote-packs { display: grid; gap: 12px; margin-top: 48px; }
+@media (min-width: 768px) { .kz-quote-packs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kz-quote-pack {
+  display: grid; align-content: start; gap: 8px;
+  padding: 24px;
+  border-radius: var(--kz-r-lg);
+  background: var(--kz-raised);
+  box-shadow: 0 0 0 1px var(--kz-line);
+}
+.kz-quote-pack[data-featured] { box-shadow: 0 0 0 1.5px var(--kz-signal), 0 12px 32px -16px rgb(var(--kz-shadow-rgb) / 0.4); }
+.kz-quote-badge {
+  padding: 4px 8px; border-radius: var(--kz-r-xs);
+  font: 600 0.6875rem/1 var(--kz-font-mono);
+  background: var(--kz-signal); color: var(--kz-ink);
+}
+.kz-quote-price {
+  margin-top: 8px;
+  font: 600 clamp(2rem, 3vw, 2.5rem) / 1 var(--kz-font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.kz-quote-wizard { margin-top: 40px; }
+/* Le configurateur apporte sa propre marge verticale et sa largeur : on la neutralise. */
+.kz-quote-wizard > section { padding-inline: 0; padding-top: 0; }
+
+/* ================= AIDES ============================================= */
+.kz-aids { display: grid; margin-top: 48px; }
+.kz-aid {
+  display: grid; gap: 10px 32px;
+  padding-block: 24px;
+  box-shadow: inset 0 -1px 0 var(--kz-line);
+}
+.kz-aid:first-child { box-shadow: inset 0 1px 0 var(--kz-line), inset 0 -1px 0 var(--kz-line); }
+.kz-aid dt { display: grid; gap: 6px; align-content: start; }
+.kz-aid dd { margin: 0; max-width: 68ch; }
+@media (min-width: 900px) { .kz-aid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+
+/* ================= GUIDE (contenu éditorial) ========================= */
+.kz-guide { display: grid; gap: 48px; }
+@media (min-width: 1024px) {
+  .kz-guide { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--kz-col-gap); }
+  .kz-guide-toc { position: sticky; top: calc(var(--topbanner-h, 0px) + var(--header-h, 72px) + 24px); align-self: start; }
+}
+.kz-guide-toc ol { display: grid; gap: 2px; margin-top: 16px; font: 500 0.8125rem/1.4 var(--kz-font-mono); }
+.kz-guide-toc a {
+  display: flex; gap: 10px; padding-block: 6px;
+  color: var(--kz-fg-muted); text-decoration: none;
+  transition: color var(--kz-dur-ui) ease;
+}
+.kz-guide-toc a span { color: var(--kz-accent-text); }
+@media (hover: hover) and (pointer: fine) { .kz-guide-toc a:hover { color: var(--kz-fg); } }
+.kz-guide-body { display: grid; gap: clamp(56px, 7vw, 88px); max-width: 76ch; }
+.kz-guide-block { display: grid; gap: 20px; scroll-margin-top: 120px; }
+.kz-guide-block > p, .kz-guide-prose > p, .kz-guide-details p { color: var(--kz-fg-muted); text-wrap: pretty; }
+.kz-guide-prose { display: grid; gap: 16px; }
+.kz-guide-list { display: grid; gap: 10px; color: var(--kz-fg-muted); }
+.kz-guide-li { position: relative; padding-left: 20px; }
+.kz-guide-li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 1.5px; background: var(--kz-accent-text); }
+.kz-guide-ol { display: grid; gap: 8px; padding-left: 1.4em; list-style: decimal; color: var(--kz-fg-muted); }
+.kz-guide-ol li::marker { font-family: var(--kz-font-mono); color: var(--kz-accent-text); }
+.kz-guide-details {
+  display: grid; gap: 16px;
+  margin-top: 12px; padding: 24px;
+  border-radius: var(--kz-r-lg);
+  background: var(--kz-raised);
+  box-shadow: 0 0 0 1px var(--kz-line);
+}
+.kz-guide-details > summary {
+  cursor: pointer; font: 600 1.125rem/1.3 var(--kz-font-display); color: var(--kz-fg);
+  list-style-position: inside;
+}
+.kz-guide-details h3 { margin-top: 16px; font: 600 1.25rem/1.25 var(--kz-font-display); letter-spacing: -0.01em; }
+.kz-guide-note { font-size: 0.8125rem; font-style: italic; }
+.kz-guide-table { overflow-x: auto; border-radius: var(--kz-r-md); box-shadow: 0 0 0 1px var(--kz-line); }
+.kz-guide-table table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.kz-guide-table th {
+  padding: 12px 14px; text-align: left;
+  font: 500 0.75rem/1.3 var(--kz-font-mono); color: var(--kz-fg-muted);
+  background: var(--kz-sunken);
+}
+.kz-guide-table td { padding: 12px 14px; box-shadow: inset 0 1px 0 var(--kz-line); color: var(--kz-fg-muted); }
+.kz-guide-table td:first-child { color: var(--kz-fg); font-weight: 600; }

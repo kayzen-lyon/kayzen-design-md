@@ -1,0 +1,57 @@
+/**
+ * Mode local : la page est servie sans scripts par /api/render, mise en page
+ * dans une iframe cachée de même origine, puis mesurée par le même code que
+ * le navigateur distant. Gratuit et sans quota, mais les sites qui
+ * construisent leur contenu en JavaScript apparaissent vides ou incomplets.
+ */
+import { analyze, ENGINE_VERSION } from "@/engine/analyze";
+import { collectInPage, sampleResponsiveInPage } from "@/engine/collect";
+import { renderAll } from "@/engine/render";
+import type { ExtractResult, ResponsiveSample } from "@/engine/types";
+
+const WIDTHS = [375, 768, 1024, 1440];
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const loadFrame = (url: string) =>
+  new Promise<HTMLIFrameElement>((resolve, reject) => {
+    const frame = document.createElement("iframe");
+    frame.setAttribute("sandbox", "allow-same-origin");
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    frame.title = "Analyse";
+    Object.assign(frame.style, { position: "fixed", left: "-20000px", top: "0", width: "1440px", height: "900px", border: "0", visibility: "hidden" });
+    const timer = setTimeout(() => reject(new Error("La page a mis plus de 30 secondes à se charger.")), 30_000);
+    frame.addEventListener("load", () => {
+      clearTimeout(timer);
+      resolve(frame);
+    });
+    frame.src = `/api/render?url=${encodeURIComponent(url)}`;
+    document.body.appendChild(frame);
+  });
+
+export const extractLocally = async (url: string): Promise<ExtractResult> => {
+  const frame = await loadFrame(url);
+  try {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body) throw new Error("Page illisible.");
+    const errorText = doc.contentType === "text/plain" ? doc.body.textContent : null;
+    if (errorText) throw new Error(errorText);
+    await Promise.race([doc.fonts.ready, wait(4000)]);
+    await wait(400);
+    const base = collectInPage(doc);
+    if (base.nodes.length < 3) throw new Error("La page n'affiche presque rien sans JavaScript : le mode local ne peut pas la mesurer. Réessayez demain avec le navigateur distant.");
+    const responsive: ResponsiveSample[] = [];
+    for (const width of WIDTHS) {
+      frame.style.width = `${width}px`;
+      await wait(200);
+      responsive.push(sampleResponsiveInPage(doc));
+    }
+    const finalUrl = doc.querySelector("base")?.href ?? url;
+    const tokens = analyze({ ...base, url: finalUrl, responsive });
+    tokens.source.engine = `${ENGINE_VERSION} (local render, site scripts disabled)`;
+    tokens.gaps.unshift("Measured in local mode: the page was rendered without its JavaScript, so content built by scripts is missing.");
+    return { tokens, files: renderAll(tokens), cached: false };
+  } finally {
+    frame.remove();
+  }
+};

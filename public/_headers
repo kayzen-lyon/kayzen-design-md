@@ -1,0 +1,23 @@
+# Workers Static Assets : en-têtes des fichiers statiques (eu-web-compliance,
+# references/security/configs/static-hosts.md). L'API pose les siens dans worker/index.ts.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Content-Type: text/html; charset=utf-8
+/mentions-legales
+  Content-Type: text/html; charset=utf-8
+/confidentialite
+  Content-Type: text/html; charset=utf-8
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

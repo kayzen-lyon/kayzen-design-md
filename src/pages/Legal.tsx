@@ -1,0 +1,110 @@
+/**
+ * Pages légales, rédigées d'après les modèles du skill eu-web-compliance
+ * (templates/consumer/legal-notice-fr.md, bloc B « entrepreneur individuel »,
+ * et templates/privacy-policy.md). Les valeurs entre crochets n'ont pas été
+ * fournies par l'éditeur : elles restent visibles tant qu'il ne les a pas
+ * confirmées. Ne jamais les remplacer par une valeur supposée.
+ */
+import type { ReactNode } from "react";
+import { KzEyebrow } from "@/components/kz";
+import { EDITOR, HOST, REPO_URL } from "@/lib/site";
+
+const UPDATED = "3 décembre 2026";
+
+const Page = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="kz-surface-base py-[var(--section-y)]" aria-labelledby="legal-title">
+    <div className="kz-container max-w-[820px] grid gap-8">
+      <KzEyebrow>Informations</KzEyebrow>
+      <h1 id="legal-title" className="font-kz-display text-kz-display">
+        {title}
+      </h1>
+      <div className="prose max-w-none">
+        <p>Dernière mise à jour : {UPDATED}</p>
+        {children}
+      </div>
+    </div>
+  </section>
+);
+
+export const MentionsLegales = () => (
+  <Page title="Mentions légales">
+    <h2>Éditeur du site</h2>
+    <p>
+      Le site {typeof window !== "undefined" ? window.location.host : ""} est édité par {EDITOR.director}, entrepreneur individuel exerçant sous le nom commercial {EDITOR.name}, {EDITOR.registeredOffice}, téléphone :{" "}
+      <a href={EDITOR.phoneHref}>{EDITOR.phone}</a>, adresse électronique : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
+    </p>
+    <ul>
+      <li>SIRET : {EDITOR.siret}</li>
+    </ul>
+    <h2>Directeur de la publication</h2>
+    <p>{EDITOR.director}</p>
+    <h2>Hébergeur</h2>
+    <p>
+      Le site est hébergé par {HOST.name}, {HOST.address}, téléphone : {HOST.phone}.
+    </p>
+    <h2>Données personnelles</h2>
+    <p>
+      Le traitement des données personnelles est décrit dans la <a href="/confidentialite">politique de confidentialité</a>.
+    </p>
+    <h2>Propriété intellectuelle et licence</h2>
+    <p>
+      Le code de cet outil est publié sous licence MIT : <a href={REPO_URL}>{REPO_URL}</a>. Le nom et le logo Kayzen ne sont pas couverts par cette licence. Les polices Outfit, Plus Jakarta Sans, JetBrains Mono et Atkinson Hyperlegible sont distribuées sous licence SIL Open Font License.
+    </p>
+    <p>Les fichiers générés décrivent le style de sites tiers. Ils ne donnent aucun droit sur les marques, logos ou contenus de ces sites.</p>
+    <h2>Nous contacter</h2>
+    <p>
+      <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>
+    </p>
+  </Page>
+);
+
+export const Confidentialite = () => (
+  <Page title="Politique de confidentialité">
+    <h2>Responsable du traitement</h2>
+    <p>
+      {EDITOR.director}, entrepreneur individuel ({EDITOR.name}), {EDITOR.registeredOffice}. Contact : <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>.
+    </p>
+    <h2>Ce que le site ne fait pas</h2>
+    <p>Pas de compte, pas de cookie, pas de mesure d'audience, pas de publicité, pas de script ni de police chargés depuis un autre domaine.</p>
+    <h2>Données traitées</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Donnée</th>
+          <th scope="col">Finalité</th>
+          <th scope="col">Base légale</th>
+          <th scope="col">Durée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Adresse du site soumise et résultat de l'analyse</td>
+          <td>Produire le fichier, éviter de relancer un navigateur pour la même page</td>
+          <td>[base légale à confirmer par l'éditeur]</td>
+          <td>7 jours en cache</td>
+        </tr>
+        <tr>
+          <td>Adresse IP</td>
+          <td>Limiter le nombre d'analyses par minute et protéger le service</td>
+          <td>[base légale à confirmer par l'éditeur]</td>
+          <td>Non enregistrée par l'éditeur ; journaux de l'hébergeur : [durée à confirmer]</td>
+        </tr>
+        <tr>
+          <td>Choix du thème clair ou sombre</td>
+          <td>Afficher le thème choisi, à votre demande</td>
+          <td>Stockage strictement nécessaire au service demandé</td>
+          <td>Dans votre navigateur, jusqu'à ce que vous l'effaciez</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Destinataires et transferts</h2>
+    <p>
+      L'hébergement, le cache et le navigateur d'analyse sont fournis par {HOST.name}, établie aux États-Unis. Garanties encadrant le transfert : {HOST.transferSafeguards}.
+    </p>
+    <h2>Vos droits</h2>
+    <p>
+      Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement ou vous y opposer, en écrivant à <a href={`mailto:${EDITOR.email}`}>{EDITOR.email}</a>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (
+      <a href="https://www.cnil.fr">www.cnil.fr</a>).
+    </p>
+  </Page>
+);

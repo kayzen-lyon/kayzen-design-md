@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_name": "Kayzen DESIGN.md — générateur DESIGN.md gratuit et open source",
+  "updated": "2026-12-03",
+  "operator": {
+    "type": { "value": "individual", "basis": "inferred", "note": "Éditeur : Tarek BELHADJ, entrepreneur individuel (Kayzen Web), d'après src/lib/constants.ts du site Kayzen" },
+    "activity_kind": { "value": "commercial", "basis": "assumed", "note": "Outil gratuit, mais publié par une entreprise sous son nom : lecture protectrice" },
+    "country_of_establishment": { "value": "FR", "basis": "inferred", "note": "Siège à Lyon" },
+    "regulated_sector": { "value": false, "basis": "inferred", "note": "Outil d'analyse de styles web" }
+  },
+  "market": {
+    "target_countries": { "value": ["FR"], "basis": "inferred", "note": "Interface en français" },
+    "sells_online": { "value": false, "basis": "stated", "note": "Gratuit, sans compte ni paiement" },
+    "sells_to_consumers": { "value": false, "basis": "stated" }
+  },
+  "eaa": { "sectors": { "value": [], "basis": "inferred", "note": "Aucun contrat conclu sur le site" } },
+  "data": {
+    "collects_personal_data": { "value": true, "basis": "inferred", "note": "Adresse IP traitée pour la limite de débit ; URL soumise gardée 7 jours en cache" },
+    "special_categories": { "value": false, "basis": "inferred" },
+    "health_data": { "value": false, "basis": "inferred" },
+    "non_essential_trackers": { "value": false, "basis": "inferred", "note": "Aucune mesure d'audience ni script tiers ; préférence de thème en localStorage" },
+    "third_party_tool_kinds": { "value": [], "basis": "inferred", "note": "Polices servies localement" },
+    "third_party_tools": { "value": ["Cloudflare Workers, KV et Browser Rendering (hébergeur)"], "basis": "inferred" },
+    "transfers_outside_eu": { "value": true, "basis": "assumed", "note": "Cloudflare, Inc. est établie aux États-Unis ; garanties de transfert non vérifiées" },
+    "processes_on_behalf_of_clients": { "value": false, "basis": "inferred" }
+  },
+  "audience": { "includes_minors": { "value": false, "basis": "assumed", "note": "Outil pour développeurs et designers" } },
+  "ai": {
+    "conversational_assistant": { "value": false, "basis": "inferred" },
+    "content_generation_feature": { "value": false, "basis": "inferred", "note": "Génération déterministe, aucun modèle d'IA appelé" },
+    "generated_content_published": { "value": false, "basis": "inferred" },
+    "emotion_or_biometric": { "value": false, "basis": "inferred" },
+    "decisions_about_people": { "value": false, "basis": "inferred" }
+  },
+  "content": { "hosts_user_content": { "value": false, "basis": "inferred", "note": "Les résultats ne sont pas publiés dans une galerie" } },
+  "site": {
+    "user_accounts": { "value": false, "basis": "inferred" },
+    "languages": { "value": ["fr"], "basis": "inferred" },
+    "stack": { "value": ["Vite", "React", "Tailwind CSS", "Cloudflare Workers"], "basis": "inferred" }
+  }
+}

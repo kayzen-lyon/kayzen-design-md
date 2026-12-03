@@ -1,0 +1,12 @@
+{
+  "exempt": [
+    {
+      "name": "kz-theme",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Thème clair ou sombre choisi explicitement par le visiteur ; écrit seulement quand il clique sur le bouton de thème, jamais lu ni envoyé par le serveur."
+    }
+  ],
+  "third_parties": []
+}
