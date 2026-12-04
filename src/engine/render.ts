@@ -17,7 +17,7 @@ const scalar = (v: unknown): string => {
 };
 const key = (k: string) => (PLAIN.test(k) ? k : JSON.stringify(k));
 
-const yaml = (value: unknown, indent = 0): string => {
+export const yaml = (value: unknown, indent = 0): string => {
   const pad = "  ".repeat(indent);
   if (Array.isArray(value)) {
     return value

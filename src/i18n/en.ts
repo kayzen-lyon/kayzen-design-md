@@ -5,7 +5,7 @@ export const dictEn: Dict = {
     siteName: "Kreate",
     pages: {
       "/": {
-        title: "Free open source DESIGN.md generator · Kreate",
+        title: "Free DESIGN.md generator from any URL · Kreate",
         description:
           "Free DESIGN.md generator: paste a public URL and get its design system, measured in a real browser, as DESIGN.md, CSS, Tailwind and DTCG tokens. No account.",
       },
@@ -144,7 +144,7 @@ export const dictEn: Dict = {
   hero: {
     eyebrow: "Open source DESIGN.md generator",
     titleA: "A website's design system,",
-    titleB: "measured into one file.",
+    titleB: "measured into a DESIGN.md.",
     lede: "Paste a URL: the page opens in a real browser, its computed styles are read at four screen widths, and you leave with a DESIGN.md in Google's format, ready for Claude, Cursor or Copilot.",
     proof: ["MIT license", "No account or credits", "5 formats", "WCAG contrast"],
     replay: "Replay the animation",
@@ -251,12 +251,46 @@ export const dictEn: Dict = {
   home: {
     generator: { eyebrow: "Generate", title: "One URL, one file", lede: "The result appears here: color palette, type scale, contrast checks and the five files to copy or download." },
     examples: { eyebrow: "Examples", title: "Try it on a well-known site", lede: "One click starts the analysis. A site already measured in the last 7 days appears instantly.", pause: "Pause scrolling", play: "Resume scrolling" },
-    stats: [
-      { value: 5, suffix: "", label: "formats exported from a single measurement" },
-      { value: 4, suffix: "", label: "screen widths measured, from 375 to 1440 px" },
-      { value: 0, suffix: " €", label: "forever, no account or card" },
-      { value: 7, suffix: " days", label: "of cache: a page already measured comes back right away" },
-    ],
+    steps: {
+      eyebrow: "How it works",
+      title: "From a URL to a file, in three steps",
+      items: [
+        { title: "Paste the address of a public page", text: "Kreate opens it in a real browser (Chromium), the way a visitor would, and waits for loading to finish before reading anything." },
+        { title: "Computed styles are read at 4 widths", text: "375, 768, 1024 and 1440 px: colours, fonts, letter spacing, radii, shadows and spacing. Every text and background pair is then checked against the WCAG thresholds." },
+        { title: "You leave with 5 files", text: "DESIGN.md in Google's format, CSS variables, a Tailwind theme, DTCG tokens and Replica context. A page measured in the last 7 days comes back instantly." },
+      ],
+    },
+    sample: {
+      eyebrow: "Sample output",
+      title: "The file you get, on a real website",
+      lede: "Six websites measured by the Kreate engine. Pick one to see the measured values and an excerpt of the exported files.",
+      pick: "Measured website",
+      colors: "Colours and roles",
+      type: "Largest measured heading",
+      radius: "Radii",
+      contrastTitle: "WCAG contrast",
+      contrast: (pass: number, total: number) => `${pass} of ${total} text and background pairs reach level AA`,
+      measured: (date: string) => `Measured on ${date}.`,
+      files: "Exported files",
+      excerpt: (host: string) => `Excerpt · ${host}`,
+      cta: "Measure my website",
+      gallery: "Compare the six websites in the gallery",
+    },
+    audience: {
+      eyebrow: "Who it is for",
+      title: "Three ways to use it",
+      items: [
+        { who: "Developers who code with AI", need: "Without a reference, Claude Code, Cursor or Copilot invent colours, sizes and radii on every new screen.", how: "Drop the DESIGN.md at the project root: the agent applies the measured tokens instead of guessing." },
+        { who: "Designers and agencies", need: "Taking over an existing website often starts with hours of inspecting it in browser dev tools.", how: "One analysis gives you the palette, type scale, radii and contrast in a single file, ready to check and extend." },
+        { who: "Product teams", need: "The design system documented in Figma slowly drifts away from what is actually live.", how: "Measure your own website, compare two analyses in the gallery and spot the gaps between design files and production." },
+      ],
+    },
+    faq: { eyebrow: "FAQ", title: "Questions we get asked", more: "See all questions" },
+    cta: {
+      title: "Measure your website's design system",
+      text: "One address, fifteen to forty seconds, five files. No account, no card, MIT licence.",
+      button: "Generate my DESIGN.md",
+    },
     bento: {
       eyebrow: "Why this tool",
       title: "What an AI agent cannot guess from a screenshot",

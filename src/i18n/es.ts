@@ -5,7 +5,7 @@ export const dictEs: Dict = {
     siteName: "Kreate",
     pages: {
       "/": {
-        title: "Generador DESIGN.md gratis, código abierto · Kreate",
+        title: "Generador DESIGN.md gratis desde una URL · Kreate",
         description:
           "Generador DESIGN.md gratis: pega la URL de un sitio público y obtén su design system, medido en un navegador real, en DESIGN.md, CSS, Tailwind y tokens DTCG.",
       },
@@ -144,7 +144,7 @@ export const dictEs: Dict = {
   hero: {
     eyebrow: "Generador DESIGN.md de código abierto",
     titleA: "El design system de un sitio,",
-    titleB: "medido en un solo archivo.",
+    titleB: "medido en un DESIGN.md.",
     lede: "Pega una URL: la página se abre en un navegador real, sus estilos calculados se leen en cuatro anchos de pantalla y obtienes un DESIGN.md en el formato de Google, listo para Claude, Cursor o Copilot.",
     proof: ["Licencia MIT", "Sin cuenta ni créditos", "5 formatos", "Contrastes WCAG"],
     replay: "Repetir la animación",
@@ -251,12 +251,46 @@ export const dictEs: Dict = {
   home: {
     generator: { eyebrow: "Generar", title: "Una URL, un archivo", lede: "El resultado aparece aquí: paleta de colores, escala tipográfica, contrastes y los cinco archivos para copiar o descargar." },
     examples: { eyebrow: "Ejemplos", title: "Pruébalo con un sitio conocido", lede: "Un clic inicia el análisis. Un sitio ya medido en los últimos 7 días aparece al instante.", pause: "Pausar el desplazamiento", play: "Reanudar el desplazamiento" },
-    stats: [
-      { value: 5, suffix: "", label: "formatos exportados a partir de una sola medición" },
-      { value: 4, suffix: "", label: "anchos de pantalla medidos, de 375 a 1440 px" },
-      { value: 0, suffix: " €", label: "para siempre, sin cuenta ni tarjeta" },
-      { value: 7, suffix: " días", label: "de caché: una página ya medida vuelve al momento" },
-    ],
+    steps: {
+      eyebrow: "Cómo funciona",
+      title: "De la dirección al archivo, en tres pasos",
+      items: [
+        { title: "Pega la dirección de una página pública", text: "Kreate la abre en un navegador real (Chromium), como lo haría un visitante, y espera a que termine la carga antes de leer nada." },
+        { title: "Los estilos calculados se leen en 4 anchos", text: "375, 768, 1024 y 1440 px: colores, fuentes, interletraje, radios, sombras y espaciados. Después se comprueba cada par texto-fondo según los umbrales WCAG." },
+        { title: "Te llevas 5 archivos", text: "DESIGN.md en el formato de Google, variables CSS, tema Tailwind, tokens DTCG y contexto Replica. Una página medida en los últimos 7 días vuelve al instante." },
+      ],
+    },
+    sample: {
+      eyebrow: "Vista previa del resultado",
+      title: "El archivo que obtienes, en un sitio real",
+      lede: "Seis sitios medidos por el motor de Kreate. Elige uno para ver los valores medidos y un extracto de los archivos exportados.",
+      pick: "Sitio medido",
+      colors: "Colores y roles",
+      type: "Título más grande medido",
+      radius: "Radios",
+      contrastTitle: "Contrastes WCAG",
+      contrast: (pass: number, total: number) => `${pass} de ${total} pares texto-fondo alcanzan el nivel AA`,
+      measured: (date: string) => `Medido el ${date}.`,
+      files: "Archivos exportados",
+      excerpt: (host: string) => `Extracto · ${host}`,
+      cta: "Medir mi sitio",
+      gallery: "Comparar los seis sitios en la galería",
+    },
+    audience: {
+      eyebrow: "Para quién",
+      title: "Tres formas de usarlo",
+      items: [
+        { who: "Desarrolladores que programan con IA", need: "Sin una referencia, Claude Code, Cursor o Copilot inventan colores, tamaños y radios en cada pantalla nueva.", how: "Coloca el DESIGN.md en la raíz del proyecto: el agente aplica los tokens medidos en lugar de adivinar." },
+        { who: "Diseñadores y agencias", need: "Retomar un sitio existente suele empezar con horas de inspección en las herramientas del navegador.", how: "Un análisis te da la paleta, la escala tipográfica, los radios y los contrastes en un solo archivo, listo para revisar y completar." },
+        { who: "Equipos de producto", need: "El design system documentado en Figma se aleja poco a poco de lo que está realmente en línea.", how: "Mide tu propio sitio, compara dos análisis en la galería y detecta las diferencias entre el diseño y la producción." },
+      ],
+    },
+    faq: { eyebrow: "FAQ", title: "Las preguntas que nos hacen", more: "Ver todas las preguntas" },
+    cta: {
+      title: "Mide el design system de tu sitio",
+      text: "Una dirección, de quince a cuarenta segundos, cinco archivos. Sin cuenta, sin tarjeta, con licencia MIT.",
+      button: "Generar mi DESIGN.md",
+    },
     bento: {
       eyebrow: "Por qué esta herramienta",
       title: "Lo que un agente de IA no adivina a partir de una captura",

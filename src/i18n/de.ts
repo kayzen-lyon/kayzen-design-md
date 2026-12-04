@@ -5,7 +5,7 @@ export const dictDe: Dict = {
     siteName: "Kreate",
     pages: {
       "/": {
-        title: "Kostenloser Open-Source-DESIGN.md-Generator · Kreate",
+        title: "Kostenloser DESIGN.md-Generator für jede URL · Kreate",
         description:
           "Kostenloser DESIGN.md-Generator: URL einfügen, das Design-System wird im echten Browser gemessen und als DESIGN.md, CSS, Tailwind und DTCG-Tokens ausgegeben.",
       },
@@ -144,7 +144,7 @@ export const dictDe: Dict = {
   hero: {
     eyebrow: "Open-Source-DESIGN.md-Generator",
     titleA: "Das Design-System einer Website,",
-    titleB: "gemessen in einer Datei.",
+    titleB: "gemessen als DESIGN.md.",
     lede: "Fügen Sie eine URL ein: Die Seite öffnet sich in einem echten Browser, ihre berechneten Styles werden bei vier Bildschirmbreiten gelesen, und Sie erhalten eine DESIGN.md im Google-Format, bereit für Claude, Cursor oder Copilot.",
     proof: ["MIT-Lizenz", "Ohne Konto und Credits", "5 Formate", "WCAG-Kontraste"],
     replay: "Animation erneut abspielen",
@@ -251,12 +251,46 @@ export const dictDe: Dict = {
   home: {
     generator: { eyebrow: "Erzeugen", title: "Eine URL, eine Datei", lede: "Das Ergebnis erscheint hier: Farbpalette, Schriftgrößenskala, Kontraste und die fünf Dateien zum Kopieren oder Herunterladen." },
     examples: { eyebrow: "Beispiele", title: "Probieren Sie es mit einer bekannten Website", lede: "Ein Klick startet die Analyse. Eine in den letzten 7 Tagen gemessene Website erscheint sofort.", pause: "Laufband anhalten", play: "Laufband fortsetzen" },
-    stats: [
-      { value: 5, suffix: "", label: "Formate aus einer einzigen Messung exportiert" },
-      { value: 4, suffix: "", label: "gemessene Bildschirmbreiten, von 375 bis 1440 px" },
-      { value: 0, suffix: " €", label: "für immer, ohne Konto und ohne Karte" },
-      { value: 7, suffix: " Tage", label: "Cache: Eine bereits gemessene Seite ist sofort wieder da" },
-    ],
+    steps: {
+      eyebrow: "So funktioniert es",
+      title: "Von der Adresse zur Datei, in drei Schritten",
+      items: [
+        { title: "Adresse einer öffentlichen Seite einfügen", text: "Kreate öffnet sie in einem echten Browser (Chromium), so wie ein Besucher, und wartet, bis alles geladen ist, bevor es etwas liest." },
+        { title: "Berechnete Stile in 4 Breiten gelesen", text: "375, 768, 1024 und 1440 px: Farben, Schriften, Laufweite, Radien, Schatten und Abstände. Danach wird jedes Text-Hintergrund-Paar nach den WCAG-Schwellen geprüft." },
+        { title: "Sie erhalten 5 Dateien", text: "DESIGN.md im Google-Format, CSS-Variablen, ein Tailwind-Theme, DTCG-Tokens und Replica-Kontext. Eine in den letzten 7 Tagen gemessene Seite ist sofort wieder da." },
+      ],
+    },
+    sample: {
+      eyebrow: "Beispielergebnis",
+      title: "Die Datei, die Sie erhalten, an einer echten Website",
+      lede: "Sechs Websites, gemessen mit der Kreate-Engine. Wählen Sie eine aus, um die gemessenen Werte und einen Auszug der exportierten Dateien zu sehen.",
+      pick: "Gemessene Website",
+      colors: "Farben und Rollen",
+      type: "Größte gemessene Überschrift",
+      radius: "Radien",
+      contrastTitle: "WCAG-Kontraste",
+      contrast: (pass: number, total: number) => `${pass} von ${total} Text-Hintergrund-Paaren erreichen Stufe AA`,
+      measured: (date: string) => `Gemessen am ${date}.`,
+      files: "Exportierte Dateien",
+      excerpt: (host: string) => `Auszug · ${host}`,
+      cta: "Meine Website messen",
+      gallery: "Die sechs Websites in der Galerie vergleichen",
+    },
+    audience: {
+      eyebrow: "Für wen",
+      title: "Drei Arten, es zu nutzen",
+      items: [
+        { who: "Entwickler, die mit KI programmieren", need: "Ohne Referenz erfinden Claude Code, Cursor oder Copilot auf jedem neuen Bildschirm Farben, Größen und Radien.", how: "Legen Sie die DESIGN.md ins Projektverzeichnis: Der Agent wendet die gemessenen Tokens an, statt zu raten." },
+        { who: "Designer und Agenturen", need: "Die Übernahme einer bestehenden Website beginnt oft mit stundenlanger Inspektion in den Entwicklertools des Browsers.", how: "Eine Analyse liefert Palette, Schriftskala, Radien und Kontraste in einer Datei, bereit zum Prüfen und Ergänzen." },
+        { who: "Produktteams", need: "Das in Figma dokumentierte Design-System entfernt sich nach und nach von dem, was tatsächlich online ist.", how: "Messen Sie Ihre eigene Website, vergleichen Sie zwei Analysen in der Galerie und erkennen Sie Abweichungen zwischen Entwurf und Produktion." },
+      ],
+    },
+    faq: { eyebrow: "FAQ", title: "Fragen, die uns gestellt werden", more: "Alle Fragen ansehen" },
+    cta: {
+      title: "Messen Sie das Design-System Ihrer Website",
+      text: "Eine Adresse, fünfzehn bis vierzig Sekunden, fünf Dateien. Ohne Konto, ohne Karte, unter MIT-Lizenz.",
+      button: "Meine DESIGN.md erstellen",
+    },
     bento: {
       eyebrow: "Warum dieses Tool",
       title: "Was ein KI-Agent aus einem Screenshot nicht erraten kann",
