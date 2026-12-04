@@ -134,7 +134,8 @@ export const dictEs: Dict = {
     highContrast: "Contraste alto",
     readableFont: "Fuente muy legible",
     reduceMotion: "Reducir las animaciones",
-    underlineLinks: "Subrayar los enlaces",
+    oled: "Negro puro (OLED)",
+    oledHint: "Disponible en el tema oscuro",
     reset: "Restablecer los ajustes",
   },
 
@@ -420,6 +421,14 @@ export const dictEs: Dict = {
     },
     rights: (y: number) => `© ${y} Kayzen Web. Código con licencia MIT. El formato DESIGN.md lo publica Google con licencia Apache-2.0.`,
     independent: "Proyecto independiente, sin vínculo con los generadores comerciales.",
+    projectsTitle: "Los otros proyectos libres de Kayzen",
+    projectsLead: "Kreate lo publica Kayzen Web, agencia web en Lyon, junto con otras herramientas abiertas.",
+    projects: {
+      agency: "Kayzen Web, la agencia",
+      compliance: "EU Web Compliance",
+      code: "Código de Kreate",
+    },
+    mit: "Licencia MIT",
   },
 
   notFound: {

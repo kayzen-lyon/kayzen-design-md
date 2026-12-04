@@ -57,7 +57,7 @@ await writeFile(
 - [Formats](${site}/en/formats): what each exported file contains.
 - [Method](${site}/en/methode): how values are measured, and what is not measured.
 - [FAQ](${site}/en/faq)
-- [Source code](https://github.com/kayzen-lyon/kayzen-design-md)
+- [Source code](https://github.com/kayzen-lyon/kayzen-kreate)
 `,
 );
 const headers = await readFile(join(dist, "_headers"), "utf8");

@@ -10,6 +10,6 @@ try {
     if (a.highContrast) root.classList.add("high-contrast");
     if (a.readableFont) root.classList.add("dyslexic-font");
     if (a.reduceMotion) root.classList.add("reduce-motion");
-    if (a.underlineLinks) root.classList.add("underline-links");
+    if (a.oled) root.classList.add("oled");
   }
 } catch (e) {}

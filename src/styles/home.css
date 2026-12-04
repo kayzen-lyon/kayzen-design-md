@@ -20,7 +20,8 @@
   font-family: var(--kz-font-display);
   text-wrap: balance;
 }
-.kz-hero-title-2 { font-weight: 300; color: var(--kz-fg-muted); }
+/* Seconde moitié du titre en orange, comme le héro de kayzen-lyon.com. */
+.kz-hero-title-2 { color: var(--kz-accent-text); }
 .kz-hero-lede { margin-top: 24px; max-width: 54ch; color: var(--kz-fg-muted); text-wrap: pretty; }
 .kz-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .kz-hero-proof {

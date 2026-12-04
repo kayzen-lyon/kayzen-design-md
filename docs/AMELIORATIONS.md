@@ -46,7 +46,7 @@
 
 ## Accessibilité (34–48)
 
-34. [fait] Panneau d'accessibilité : taille du texte, contraste renforcé, liens soulignés, animations coupées.
+34. [fait] Panneau d'accessibilité repris de kayzen-lyon.com : taille du texte, contraste renforcé, police très lisible, noir pur (OLED, en thème sombre), plus « réduire les animations ».
 35. [fait] Réglages appliqués avant le premier affichage, sans clignotement.
 36. [fait] Réglages stockés seulement quand le visiteur les change (déclaré dans la politique de confidentialité).
 37. [fait] Copie décorative du bandeau défilant sans éléments focalisables.

@@ -1,23 +1,23 @@
 /**
  * Panneau d'accessibilité, repris de kayzen-lyon.com (AccessibilityToggle) :
- * taille du texte, contraste renforcé, police très lisible, plus deux
- * réglages utiles à un outil plein d'animations : réduire les animations et
- * souligner les liens. Les réglages sont appliqués avant le premier rendu par
+ * taille du texte, contraste renforcé, police très lisible, noir pur (OLED,
+ * en thème sombre), plus « réduire les animations », utile à un outil plein
+ * d'animations. Les réglages sont appliqués avant le premier rendu par
  * /theme-init.js ; ils ne sont écrits sur l'appareil qu'au premier changement.
  */
 import { useEffect, useRef, useState } from "react";
-import { Accessibility, Eye, Link2, Pause, Type, ZoomIn, ZoomOut } from "lucide-react";
+import { Accessibility, Eye, Moon, Pause, Type, ZoomIn, ZoomOut } from "lucide-react";
 import { useT } from "@/i18n";
 
-type Settings = { fontSize: number; highContrast: boolean; readableFont: boolean; reduceMotion: boolean; underlineLinks: boolean };
+type Settings = { fontSize: number; highContrast: boolean; readableFont: boolean; reduceMotion: boolean; oled: boolean };
 const KEY = "kz-a11y";
-const DEFAULTS: Settings = { fontSize: 0, highContrast: false, readableFont: false, reduceMotion: false, underlineLinks: false };
+const DEFAULTS: Settings = { fontSize: 0, highContrast: false, readableFont: false, reduceMotion: false, oled: false };
 const SIZES = ["100%", "112.5%", "125%"];
 const CLASSES: [keyof Settings, string][] = [
   ["highContrast", "high-contrast"],
   ["readableFont", "dyslexic-font"],
   ["reduceMotion", "reduce-motion"],
-  ["underlineLinks", "underline-links"],
+  ["oled", "oled"],
 ];
 
 const read = (): Settings => {
@@ -76,8 +76,10 @@ export const AccessibilityToggle = () => {
     { key: "highContrast", label: t.highContrast, Icon: Eye },
     { key: "readableFont", label: t.readableFont, Icon: Type },
     { key: "reduceMotion", label: t.reduceMotion, Icon: Pause },
-    { key: "underlineLinks", label: t.underlineLinks, Icon: Link2 },
+    { key: "oled", label: t.oled, Icon: Moon },
   ];
+  // Le noir pur n'a de sens qu'en thème sombre : lu à l'ouverture du panneau.
+  const dark = open && document.documentElement.classList.contains("dark");
 
   return (
     <div ref={rootRef} className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-[max(1rem,env(safe-area-inset-left))] z-50 md:bottom-6 md:left-6">
@@ -85,19 +87,20 @@ export const AccessibilityToggle = () => {
         ref={btnRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white shadow-e2 transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-white dark:text-navy"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-e2 transition-colors hover:bg-accent/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         aria-label={t.open}
         aria-expanded={open}
         aria-controls="a11y-panel"
       >
-        <Accessibility className="h-6 w-6" aria-hidden="true" />
+        <Accessibility className="h-5 w-5" aria-hidden="true" />
       </button>
 
       {open && (
-        <div id="a11y-panel" role="group" aria-label={t.title} className="absolute bottom-16 left-0 w-72 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-e4 css-scale-in">
-          <p className="font-display text-sm font-bold">{t.title}</p>
+        <div id="a11y-panel" role="group" aria-label={t.title} className="absolute bottom-14 left-0 w-64 space-y-4 rounded-2xl border border-border bg-card p-5 shadow-e4 css-scale-in">
+          <h2 className="sr-only">{t.title}</h2>
+          <p className="font-display text-sm font-bold" aria-hidden="true">{t.title}</p>
           <div className="space-y-2">
-            <p id="a11y-size" className="font-kz-mono text-kz-label text-muted-foreground">
+            <p id="a11y-size" className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {t.textSize}
             </p>
             <div className="flex items-center gap-2" role="group" aria-labelledby="a11y-size">
@@ -112,21 +115,30 @@ export const AccessibilityToggle = () => {
               </button>
             </div>
           </div>
-          {toggles.map(({ key, label, Icon }) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => update({ ...s, [key]: !s[key] })}
-              aria-pressed={s[key]}
-              className={`flex min-h-11 w-full items-center gap-3 rounded-xl border p-3 text-sm font-semibold transition-colors ${s[key] ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"}`}
-            >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <span className="flex-1 text-left">{label}</span>
-              <span className={`h-5 w-9 rounded-full p-0.5 transition-colors ${s[key] ? "bg-primary" : "bg-muted-foreground/30"}`} aria-hidden="true">
-                <span className={`block h-4 w-4 rounded-full bg-white transition-transform ${s[key] ? "translate-x-4" : ""}`} />
-              </span>
-            </button>
-          ))}
+          {toggles.map(({ key, label, Icon }) => {
+            const off = key === "oled" && !dark;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => update({ ...s, [key]: !s[key] })}
+                aria-pressed={s[key]}
+                disabled={off}
+                aria-describedby={off ? "a11y-oled-hint" : undefined}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-xl border p-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${s[key] && !off ? "border-primary bg-primary/10 text-primary" : "border-border enabled:hover:bg-muted"}`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                <span className="text-left">
+                  {label}
+                  {off && (
+                    <span id="a11y-oled-hint" className="block text-xs font-normal text-muted-foreground">
+                      {t.oledHint}
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          })}
           <button type="button" onClick={() => update(DEFAULTS)} className="min-h-11 w-full text-center text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
             {t.reset}
           </button>

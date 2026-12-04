@@ -137,7 +137,8 @@ const fr = {
     highContrast: "Contraste renforcé",
     readableFont: "Police très lisible",
     reduceMotion: "Réduire les animations",
-    underlineLinks: "Souligner les liens",
+    oled: "Noir pur (OLED)",
+    oledHint: "Disponible en thème sombre",
     reset: "Rétablir les réglages",
   },
 
@@ -423,6 +424,14 @@ const fr = {
     },
     rights: (y: number) => `© ${y} Kayzen Web. Code sous licence MIT. Le format DESIGN.md est publié par Google sous licence Apache-2.0.`,
     independent: "Projet indépendant, sans lien avec les générateurs commerciaux.",
+    projectsTitle: "Les autres projets libres de Kayzen",
+    projectsLead: "Kreate est publié par Kayzen Web, agence web à Lyon, avec d'autres outils ouverts.",
+    projects: {
+      agency: "Kayzen Web, l'agence",
+      compliance: "EU Web Compliance",
+      code: "Code de Kreate",
+    },
+    mit: "Licence MIT",
   },
 
   notFound: {

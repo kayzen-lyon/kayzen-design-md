@@ -14,21 +14,21 @@
 
 /** Palette brute. Les composants n'y touchent pas : ils passent par les surfaces. */
 export const palette = {
-  ink: "#0d1621", //        encre de nuit, fond de base
-  inkRaised: "#131f2d", //  cadres et panneaux posés sur l'encre
-  inkSunken: "#0a111a",
-  paper: "#f3f4f6", //      blanc cassé neutre-froid (pas de crème : décision du 2026-09-24)
+  ink: "#132944", //        marine profond de kayzen-lyon.com (bandeaux, pied de page)
+  inkRaised: "#1f3b61", //  marine des titres, panneaux posés sur le marine
+  inkSunken: "#0e2036",
+  paper: "#ffffff", //      fond blanc de kayzen-lyon.com (DESIGN.md : canvas)
   paperRaised: "#ffffff",
-  paperSunken: "#e8eaee",
-  onInk: "#eef1f5",
-  onInkMuted: "#a3aebd", // 8,1:1 sur encre — AAA
-  onPaper: "#0d1621",
-  onPaperMuted: "#404a59", // AAA sur papier (le #4b5565 initial plafonnait à 6,85:1)
+  paperSunken: "#f2f5f7", // DESIGN.md : surface
+  onInk: "#ffffff",
+  onInkMuted: "#b4bfcd", // 8:1 sur marine
+  onPaper: "#1f2937", //    DESIGN.md : ink
+  onPaperMuted: "#586474", // DESIGN.md : body — 6,2:1 sur blanc
   /** Signal : l'orange Kayzen, poussé. UN seul accent : CTA, focus, balayage. */
-  signal: "#ff6a3d", //       6,4:1 sur encre ; encre sur signal : 6,4:1
-  signalHover: "#ff8559",
+  signal: "#f3bd49", //       or de kayzen-lyon.com : accent SUR MARINE seulement (8,4:1)
+  signalHover: "#f6cd71",
   /** Le signal ne peut pas écrire sur papier (2,6:1) : sa version « encre ». */
-  signalOnPaper: "#b3400f", // 5,2:1 sur papier
+  signalOnPaper: "#b7481f", // orange Kayzen (DESIGN.md : primary) — 5,6:1 sur blanc
   /** Calque « plan » : bleu de tirage. */
   plan: "#0f2233",
   planLine: "#9cc9ff",
@@ -68,6 +68,8 @@ export type SurfaceTokens = {
   /** Contour des champs et contrôles : ≥ 3:1 (WCAG 1.4.11). */
   lineControl: string;
   accentText: string;
+  /** Couleur des titres : marine sur blanc, comme kayzen-lyon.com. */
+  heading: string;
   focus: string;
   shadow: string;
   scoreGood: string;
@@ -82,10 +84,11 @@ export const surfaces: Record<"ink" | "paper", SurfaceTokens> = {
     sunken: palette.inkSunken,
     fg: palette.onInk,
     fgMuted: palette.onInkMuted,
-    line: "rgb(238 241 245 / 0.08)",
+    line: "rgb(255 255 255 / 0.1)",
     lineStrong: "rgb(238 241 245 / 0.22)",
     lineControl: "#6c7788",
     accentText: palette.signal,
+    heading: palette.onInk,
     focus: palette.signal,
     shadow: "0 0 0",
     scoreGood: scoreColors.onInk.good,
@@ -98,12 +101,13 @@ export const surfaces: Record<"ink" | "paper", SurfaceTokens> = {
     sunken: palette.paperSunken,
     fg: palette.onPaper,
     fgMuted: palette.onPaperMuted,
-    line: "rgb(13 22 33 / 0.1)",
-    lineStrong: "rgb(13 22 33 / 0.2)",
+    line: "#e0e5eb", //       DESIGN.md : hairline
+    lineStrong: "rgb(31 41 55 / 0.15)",
     lineControl: "#7a8392",
     accentText: palette.signalOnPaper,
+    heading: palette.inkRaised,
     focus: palette.signalOnPaper,
-    shadow: "13 22 33",
+    shadow: "31 59 97", //    ombres teintées marine, comme kayzen-lyon.com
     scoreGood: scoreColors.onPaper.good,
     scoreAverage: scoreColors.onPaper.average,
     scorePoor: scoreColors.onPaper.poor,
@@ -124,10 +128,10 @@ type TypeStep = { size: string; lineHeight: string; letterSpacing: string; fontW
  * (interlignage < 1, approche négative) ; le texte courant respire.
  */
 export const typeScale: Record<string, TypeStep> = {
-  hero: { size: "clamp(2.625rem, 3.9vw + 1rem, 5.25rem)", lineHeight: "0.97", letterSpacing: "-0.035em", fontWeight: "600" },
-  display: { size: "clamp(2rem, 3.4vw + 0.5rem, 3.75rem)", lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "600" },
-  title: { size: "clamp(1.5rem, 1.4vw + 1rem, 2.25rem)", lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" },
-  subtitle: { size: "1.375rem", lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "600" },
+  hero: { size: "clamp(2.625rem, 3.9vw + 1rem, 5.25rem)", lineHeight: "0.97", letterSpacing: "-0.035em", fontWeight: "800" },
+  display: { size: "clamp(2rem, 3.4vw + 0.5rem, 3.75rem)", lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "800" },
+  title: { size: "clamp(1.5rem, 1.4vw + 1rem, 2.25rem)", lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" },
+  subtitle: { size: "1.375rem", lineHeight: "1.25", letterSpacing: "-0.01em", fontWeight: "700" },
   lede: { size: "clamp(1.0625rem, 0.3vw + 1rem, 1.1875rem)", lineHeight: "1.6", letterSpacing: "0" },
   body: { size: "1rem", lineHeight: "1.6", letterSpacing: "0" },
   small: { size: "0.875rem", lineHeight: "1.5", letterSpacing: "0" },
@@ -140,7 +144,8 @@ export const typeScale: Record<string, TypeStep> = {
  * retrait p prend `rayon extérieur − p` (voir l'utilitaire `kz-r-inner`).
  * La direction A est nette : petits rayons, jamais de pilule sauf les pastilles.
  */
-export const radii = { xs: "2px", sm: "4px", md: "6px", lg: "10px", xl: "14px", pill: "999px" } as const;
+/** Rayons de kayzen-lyon.com (DESIGN.md : 12 / 16 / 24 px, boutons en pilule). */
+export const radii = { xs: "2px", sm: "8px", md: "12px", lg: "16px", xl: "24px", pill: "999px" } as const;
 
 /**
  * Ombres multicouches, teintées par la surface (`--kz-shadow-rgb`) plutôt que

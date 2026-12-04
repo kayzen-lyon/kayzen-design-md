@@ -5,7 +5,7 @@
 import { composite, contrast, distance, hsl, parseColor, toHex, type Rgba } from "./color";
 import type { ContrastCheck, DesignTokens, RawCapture, RawNode, TypeToken } from "./types";
 
-export const ENGINE_VERSION = "kayzen-design-md/0.1";
+export const ENGINE_VERSION = "kayzen-kreate/0.1";
 
 const WHITE: Rgba = { r: 255, g: 255, b: 255, a: 1 };
 const px = (v: string) => parseFloat(v) || 0;

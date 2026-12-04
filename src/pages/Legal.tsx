@@ -90,7 +90,7 @@ export const Confidentialite = () => (
           <td>Non enregistrée par l'éditeur ; journaux de l'hébergeur : [durée à confirmer]</td>
         </tr>
         <tr>
-          <td>Réglages d'accessibilité (taille du texte, contraste, police, animations, liens soulignés)</td>
+          <td>Réglages d'accessibilité (taille du texte, contraste, police, animations, noir pur OLED)</td>
           <td>Appliquer les réglages choisis, à votre demande</td>
           <td>Stockage strictement nécessaire au service demandé</td>
           <td>Dans votre navigateur, jusqu'à ce que vous l'effaciez ou cliquiez sur « Rétablir les réglages »</td>

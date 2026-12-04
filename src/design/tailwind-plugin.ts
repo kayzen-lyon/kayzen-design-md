@@ -41,9 +41,10 @@ const hsl = (hex: string) => {
  * sans être réécrits. Hors surface kz, rien ne change.
  */
 const legacyBridge = (s: SurfaceTokens, name: "ink" | "paper") => {
-  const primary = name === "ink" ? palette.signal : palette.signalOnPaper;
-  const onPrimary = name === "ink" ? palette.ink : palette.paperRaised;
-  const border = name === "ink" ? "#263345" : "#d5d9e0";
+  // Boutons orange à texte blanc sur les deux surfaces, comme kayzen-lyon.com.
+  const primary = palette.signalOnPaper;
+  const onPrimary = palette.paperRaised;
+  const border = name === "ink" ? "#2a4466" : "#e0e5eb";
   return {
     "--background": hsl(s.bg),
     "--foreground": hsl(s.fg),
@@ -63,7 +64,7 @@ const legacyBridge = (s: SurfaceTokens, name: "ink" | "paper") => {
     "--border": hsl(border),
     "--border-strong": hsl(s.lineControl),
     "--input": hsl(s.lineControl),
-    "--navy": hsl(s.fg),
+    "--navy": hsl(s.heading),
     "--surface-sunken": hsl(s.sunken),
     "--surface-elevated": hsl(s.raised),
   };
@@ -79,6 +80,7 @@ const surfaceVars = (s: SurfaceTokens) => ({
   "--kz-line-strong": s.lineStrong,
   "--kz-line-control": s.lineControl,
   "--kz-accent-text": s.accentText,
+  "--kz-heading": s.heading,
   "--kz-focus": s.focus,
   "--kz-shadow-rgb": s.shadow,
   "--kz-score-good": s.scoreGood,
@@ -129,7 +131,7 @@ export const kzPlugin = plugin(({ addBase, addComponents, addUtilities }) => {
        dans une surface kz, un titre suit la surface. La graisse vient de
        l'échelle typographique (`text-kz-*`), qui la fixe à chaque palier. */
     ":is(.kz-surface-ink, .kz-surface-paper, .kz-surface-base, .kz-surface-contrast) :where(h1, h2, h3, h4, h5, h6)": {
-      color: "var(--kz-fg)",
+      color: "var(--kz-heading)",
       fontVariantNumeric: "normal",
     },
   });

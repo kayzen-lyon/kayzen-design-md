@@ -363,7 +363,7 @@ export const OpenSource = () => {
             <p className="text-kz-muted">{o.host.text}</p>
           </div>
           <div className="lg:col-span-7">
-            <CodeBlock code={`git clone ${REPO_URL}.git\ncd kayzen-design-md\nnpm install\nnpx wrangler kv namespace create CACHE\nnpm run deploy`} label="Terminal" />
+            <CodeBlock code={`git clone ${REPO_URL}.git\ncd kayzen-kreate\nnpm install\nnpx wrangler kv namespace create CACHE\nnpm run deploy`} label="Terminal" />
           </div>
         </div>
       </section>

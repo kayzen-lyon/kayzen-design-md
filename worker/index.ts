@@ -24,7 +24,7 @@ type Env = {
 
 const CACHE_TTL = 60 * 60 * 24 * 7;
 const WIDTHS = [375, 768, 1024, 1440];
-const USER_AGENT_SUFFIX = "KayzenDesignMd/0.1 (+https://github.com/kayzen-lyon/kayzen-design-md)";
+const USER_AGENT_SUFFIX = "Kreate/0.1 (+https://github.com/kayzen-lyon/kayzen-kreate)";
 
 const json = (body: unknown, status = 200, extra: HeadersInit = {}) =>
   new Response(JSON.stringify(body), {

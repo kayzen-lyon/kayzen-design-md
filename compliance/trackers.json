@@ -12,7 +12,7 @@
       "kind": "localStorage",
       "match": "exact",
       "purpose": "user-preference",
-      "justification": "Réglages d'accessibilité (taille du texte, contraste, police, animations, liens soulignés) choisis explicitement par le visiteur ; écrits seulement quand il change un réglage, jamais lus ni envoyés par le serveur."
+      "justification": "Réglages d'accessibilité (taille du texte, contraste, police, animations, noir pur OLED) choisis explicitement par le visiteur ; écrits seulement quand il change un réglage, jamais lus ni envoyés par le serveur."
     },
     {
       "name": "kz-history",
