@@ -8,7 +8,7 @@ const fr = {
     siteName: "Kreate",
     pages: {
       "/": {
-        title: "Générateur DESIGN.md gratuit et open source · Kreate",
+        title: "Générateur DESIGN.md gratuit depuis une URL · Kreate",
         description:
           "Collez l'adresse d'un site public : l'outil mesure son design system dans un vrai navigateur et écrit un DESIGN.md au format Google, des variables CSS, un thème Tailwind et des jetons DTCG. Gratuit, sans compte, licence MIT.",
       },
@@ -147,7 +147,7 @@ const fr = {
   hero: {
     eyebrow: "Générateur DESIGN.md open source",
     titleA: "Le design system d'un site,",
-    titleB: "mesuré en un fichier.",
+    titleB: "mesuré en DESIGN.md.",
     lede: "Collez une adresse : la page s'ouvre dans un vrai navigateur, ses styles calculés sont lus à quatre largeurs d'écran, et vous repartez avec un DESIGN.md au format Google, prêt pour Claude, Cursor ou Copilot.",
     proof: ["Licence MIT", "Sans compte ni crédits", "5 formats", "Contrastes WCAG"],
     replay: "Rejouer l'animation",
@@ -254,12 +254,46 @@ const fr = {
   home: {
     generator: { eyebrow: "Générer", title: "Une adresse, un fichier", lede: "Le résultat s'affiche ici : nuancier, échelle typographique, contrastes et les cinq fichiers à copier ou télécharger." },
     examples: { eyebrow: "Exemples", title: "Essayez sur un site connu", lede: "Un clic lance l'analyse. Un site déjà mesuré dans les 7 derniers jours s'affiche aussitôt.", pause: "Mettre en pause le défilement", play: "Reprendre le défilement" },
-    stats: [
-      { value: 5, suffix: "", label: "formats exportés depuis une seule mesure" },
-      { value: 4, suffix: "", label: "largeurs d'écran mesurées, de 375 à 1440 px" },
-      { value: 0, suffix: " €", label: "pour toujours, sans compte ni carte" },
-      { value: 7, suffix: " j", label: "de cache : une page déjà mesurée revient tout de suite" },
-    ],
+    steps: {
+      eyebrow: "Comment ça marche",
+      title: "De l'adresse au fichier, en trois étapes",
+      items: [
+        { title: "Collez l'adresse d'une page publique", text: "Kreate l'ouvre dans un vrai navigateur (Chromium), comme le ferait un visiteur, et attend la fin des chargements avant de lire quoi que ce soit." },
+        { title: "Les styles calculés sont lus à 4 largeurs", text: "375, 768, 1024 et 1440 px : couleurs, polices, interlettrage, rayons, ombres et espacements. Chaque paire texte-fond est ensuite vérifiée selon les seuils WCAG." },
+        { title: "Vous repartez avec 5 fichiers", text: "DESIGN.md au format Google, variables CSS, thème Tailwind, jetons DTCG et contexte Replica. Une page déjà mesurée dans les 7 derniers jours revient aussitôt." },
+      ],
+    },
+    sample: {
+      eyebrow: "Aperçu du résultat",
+      title: "Le fichier que vous obtenez, sur un vrai site",
+      lede: "Six sites mesurés par le moteur de Kreate. Choisissez-en un pour voir les valeurs mesurées et un extrait des fichiers exportés.",
+      pick: "Site mesuré",
+      colors: "Couleurs et rôles",
+      type: "Plus grand titre mesuré",
+      radius: "Rayons",
+      contrastTitle: "Contrastes WCAG",
+      contrast: (pass: number, total: number) => `${pass} paires texte-fond sur ${total} atteignent le niveau AA`,
+      measured: (date: string) => `Mesuré le ${date}.`,
+      files: "Fichiers exportés",
+      excerpt: (host: string) => `Extrait · ${host}`,
+      cta: "Mesurer mon site",
+      gallery: "Comparer les six sites dans la galerie",
+    },
+    audience: {
+      eyebrow: "Pour qui",
+      title: "Trois façons de s'en servir",
+      items: [
+        { who: "Développeurs qui codent avec une IA", need: "Sans référence, Claude Code, Cursor ou Copilot inventent des couleurs, des tailles et des rayons à chaque nouvel écran.", how: "Déposez le DESIGN.md à la racine du projet : l'agent applique les jetons mesurés au lieu de deviner." },
+        { who: "Designers et agences", need: "Reprendre un site existant commence souvent par des heures d'inspection dans les outils du navigateur.", how: "Une analyse donne la palette, l'échelle typographique, les rayons et les contrastes dans un seul fichier, à vérifier puis à compléter." },
+        { who: "Équipes produit", need: "Le design system documenté dans Figma s'écarte peu à peu de ce qui est réellement en ligne.", how: "Mesurez votre propre site, comparez deux analyses dans la galerie et repérez les écarts entre la maquette et la production." },
+      ],
+    },
+    faq: { eyebrow: "FAQ", title: "Les questions qu'on nous pose", more: "Voir toutes les questions" },
+    cta: {
+      title: "Mesurez le design system de votre site",
+      text: "Une adresse, quinze à quarante secondes, cinq fichiers. Sans compte, sans carte, sous licence MIT.",
+      button: "Générer mon DESIGN.md",
+    },
     bento: {
       eyebrow: "Pourquoi cet outil",
       title: "Ce qu'un agent IA ne devine pas sur une capture",

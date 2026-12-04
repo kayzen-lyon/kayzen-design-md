@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Pause, Play, Trash2 } from "lucide-react";
 import { EXAMPLES, GeneratorForm, GeneratorResult, useGenerator, type Gen } from "@/components/Generator";
 import { HeroDemo } from "@/components/HeroDemo";
-import { NumberTicker } from "@/components/NumberTicker";
+import { SamplePreview } from "@/components/SamplePreview";
 import { Swatch } from "@/components/Snapshot";
-import { KzButton, KzEyebrow, KzSectionHead } from "@/components/kz";
+import { KzButton, KzEyebrow, KzFaq, KzSectionHead } from "@/components/kz";
 import { clearHistory, readHistory, removeFromHistory, type Snapshot } from "@/lib/snapshot";
 import { useI18n, useHref } from "@/i18n";
 
@@ -79,20 +79,25 @@ const Examples = ({ gen }: { gen: Gen }) => {
   );
 };
 
-const Stats = () => {
-  const { t, locale } = useI18n();
+/** Le parcours réel, dans l'ordre : la numérotation porte l'information. */
+const Steps = () => {
+  const st = useI18n().t.home.steps;
   return (
-    <section className="kz-surface-ink stat-band spot-dark py-[calc(var(--section-y)*0.8)]" aria-label={t.home.bento.eyebrow}>
-      <dl className="kz-container grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
-        {t.home.stats.map((s) => (
-          <div key={s.label} className="stat grid content-start gap-3">
-            <dt className="order-2 max-w-[26ch] text-sm text-[var(--kz-on-ink-muted)]">{s.label}</dt>
-            <dd className="order-1 m-0 font-kz-display text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] text-white">
-              <NumberTicker value={s.value} suffix={s.suffix} locale={locale.hreflang} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <section className="kz-surface-ink py-[var(--section-y)]" aria-labelledby="steps-title">
+      <div className="kz-container grid gap-12">
+        <KzSectionHead id="steps-title" eyebrow={st.eyebrow} title={st.title} wide />
+        <ol className="steps">
+          {st.items.map((it, i) => (
+            <li key={it.title} className="steps-item">
+              <span className="steps-n font-kz-mono" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="font-kz-display text-kz-subtitle">{it.title}</h3>
+              <p className="text-kz-muted [text-wrap:pretty]">{it.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 };
@@ -126,6 +131,66 @@ const Bento = () => {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+};
+
+const Audience = () => {
+  const a = useI18n().t.home.audience;
+  return (
+    <section className="kz-surface-paper py-[var(--section-y)]" aria-labelledby="aud-title">
+      <div className="kz-container grid gap-12">
+        <KzSectionHead id="aud-title" eyebrow={a.eyebrow} title={a.title} wide />
+        <ul className="audience">
+          {a.items.map((it) => (
+            <li key={it.who} className="audience-row">
+              <h3 className="font-kz-display text-kz-subtitle">{it.who}</h3>
+              <p className="text-kz-muted [text-wrap:pretty]">{it.need}</p>
+              <p className="[text-wrap:pretty]">{it.how}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
+const HomeFaq = () => {
+  const { t } = useI18n();
+  const href = useHref();
+  return (
+    <section className="kz-surface-base py-[var(--section-y)]" aria-labelledby="hfaq-title">
+      <div className="kz-container grid gap-10 lg:grid-cols-12">
+        <div className="grid content-start gap-6 lg:col-span-4">
+          <KzSectionHead id="hfaq-title" eyebrow={t.home.faq.eyebrow} title={t.home.faq.title} />
+          <a href={href("/faq")} className="kz-link">
+            {t.home.faq.more}
+            <span className="kz-link-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+        <div className="lg:col-span-8">
+          <KzFaq items={t.faq.items.slice(0, 5)} />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const FinalCta = () => {
+  const c = useI18n().t.home.cta;
+  return (
+    <section className="kz-surface-paper py-[var(--section-y)]" aria-labelledby="cta-title">
+      <div className="kz-container grid justify-items-start gap-6">
+        <h2 id="cta-title" className="max-w-[22ch] font-kz-display text-kz-display [text-wrap:balance]">
+          {c.title}
+        </h2>
+        <p className="max-w-[60ch] text-kz-lede text-kz-muted [text-wrap:pretty]">{c.text}</p>
+        <KzButton href="#generer">
+          {c.button} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </KzButton>
       </div>
     </section>
   );
@@ -229,10 +294,14 @@ export const Home = () => {
         </section>
       )}
       <History gen={gen} />
+      <Steps />
+      <SamplePreview />
       <Examples gen={gen} />
-      <Stats />
       <Bento />
+      <Audience />
+      <HomeFaq />
       <Next />
+      <FinalCta />
     </>
   );
 };
