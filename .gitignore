@@ -8,3 +8,5 @@ dist/
 compliance/reports/
 dist-ssr/
 .claude/
+test-results/
+playwright-report/
