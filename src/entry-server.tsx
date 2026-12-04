@@ -42,6 +42,8 @@ export const render = (route: Route | { locale: Locale; page: "/404"; path: stri
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta property="og:image:alt" content="${SITE_NAME} · Design Tool by KAYZEN" />`,
+    `<meta name="twitter:image" content="${SITE_URL}/og.png" />`,
   ];
   if (isNotFound) head.push(`<meta name="robots" content="noindex" />`);
   else {

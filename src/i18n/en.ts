@@ -2,47 +2,47 @@ import type { Dict } from "./fr";
 
 export const dictEn: Dict = {
   meta: {
-    siteName: "Kayzen DESIGN.md",
+    siteName: "Kreate",
     pages: {
       "/": {
-        title: "Free open source DESIGN.md generator · Kayzen DESIGN.md",
+        title: "Free open source DESIGN.md generator · Kreate",
         description:
           "Free DESIGN.md generator: paste a public URL and get its design system, measured in a real browser, as DESIGN.md, CSS, Tailwind and DTCG tokens. No account.",
       },
       "/formats": {
-        title: "Formats: DESIGN.md, CSS, Tailwind, DTCG · Kayzen DESIGN.md",
+        title: "Formats: DESIGN.md, CSS, Tailwind, DTCG · Kreate",
         description: "What each generated file contains, with a real excerpt: Google's DESIGN.md, CSS variables, Tailwind theme, DTCG tokens and Replica context.",
       },
       "/methode": {
-        title: "How the design system is measured · Kayzen DESIGN.md",
+        title: "How the design system is measured · Kreate",
         description: "Real browser, computed styles, four screen widths, deterministic analysis with no language model: how the tool measures a site and what it cannot see.",
       },
       "/api": {
-        title: "DESIGN.md API for AI agents and scripts · Kayzen DESIGN.md",
+        title: "DESIGN.md API for AI agents and scripts · Kreate",
         description: "Get a DESIGN.md in one request: GET /api/design.md or POST /api/extract, no key needed. curl examples, response format and limits.",
       },
       "/comparatif": {
-        title: "Free alternative to paid DESIGN.md generators · Kayzen DESIGN.md",
+        title: "Free alternative to paid DESIGN.md generators · Kreate",
         description: "Closed credit-based generators or an MIT tool with no account: a point-by-point comparison of price, format, exports and reproducibility.",
       },
       "/faq": {
-        title: "DESIGN.md and generator FAQ · Kayzen DESIGN.md",
+        title: "DESIGN.md and generator FAQ · Kreate",
         description: "What a DESIGN.md is, how to use it with Claude, Cursor or Copilot, what data is kept, and why some values are missing.",
       },
       "/open-source": {
-        title: "MIT source code, contributing, self-hosting · Kayzen DESIGN.md",
+        title: "MIT source code, contributing, self-hosting · Kreate",
         description: "The generator is released under the MIT license. Read the code, report an issue, suggest an improvement or deploy your own instance on Cloudflare.",
       },
-      "/mentions-legales": { title: "Legal notice · Kayzen DESIGN.md", description: "Publisher, host and license of the Kayzen DESIGN.md website." },
-      "/confidentialite": { title: "Privacy policy · Kayzen DESIGN.md", description: "Data processed by Kayzen DESIGN.md: the analyzed URL, a 7-day cache, no cookies and no analytics." },
-      "/404": { title: "Page not found · Kayzen DESIGN.md", description: "This address does not exist on Kayzen DESIGN.md." },
+      "/mentions-legales": { title: "Legal notice · Kreate", description: "Publisher, host and license of the Kreate website." },
+      "/confidentialite": { title: "Privacy policy · Kreate", description: "Data processed by Kreate: the analyzed URL, a 7-day cache, no cookies and no analytics." },
+      "/404": { title: "Page not found · Kreate", description: "This address does not exist on Kreate." },
     },
   },
 
   common: {
     skip: "Skip to content",
     newTab: " (new tab)",
-    home: "Kayzen DESIGN.md, home",
+    home: "Kreate, home",
     generate: "Generate a DESIGN.md",
     readMore: "Learn more",
     viewCode: "View the code",
@@ -299,8 +299,8 @@ export const dictEn: Dict = {
     eyebrow: "Comparison",
     title: "A shared tool, not a subscription",
     lede: "The most visible DESIGN.md generators are closed and billed per credit. This one is released under the MIT license for the community.",
-    caption: "Comparison between closed generators and Kayzen DESIGN.md",
-    head: ["Criterion", "Closed generators", "Kayzen DESIGN.md"],
+    caption: "Comparison between closed generators and Kreate",
+    head: ["Criterion", "Closed generators", "Kreate"],
     rows: [
       ["Price", "Paid credits per generation", "Free, no account limit"],
       ["Source code", "Closed", "MIT: read it, modify it, host it"],
@@ -334,7 +334,7 @@ export const dictEn: Dict = {
   oss: {
     eyebrow: "Open source",
     title: "The code is yours",
-    lede: "Kayzen DESIGN.md is released under the MIT license. Use it, audit it, improve it, host it: the only condition is to keep the license notice.",
+    lede: "Kreate is released under the MIT license. Use it, audit it, improve it, host it: the only condition is to keep the license notice.",
     contribute: {
       title: "Contribute",
       items: [

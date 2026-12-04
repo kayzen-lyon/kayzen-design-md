@@ -1,8 +1,8 @@
 /** Constantes du projet et de l'éditeur (données publiques de Kayzen Web). */
 export const REPO_URL = "https://github.com/kayzen-lyon/kayzen-design-md";
-export const SITE_NAME = "Kayzen DESIGN.md";
+export const SITE_NAME = "Kreate";
 /** Adresse publique du site (prérendu : canonical, sitemap, exemples curl). */
-export const SITE_URL = "https://kayzen-design-md.skyymar69.workers.dev";
+export const SITE_URL = "https://kreate.kayzen-lyon.com";
 
 export const EDITOR = {
   name: "Kayzen Web",

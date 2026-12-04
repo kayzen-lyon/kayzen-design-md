@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kayzen-design-md",
   "main": "worker/index.ts",
+  // Domaine personnalisé : la zone kayzen-lyon.com est sur Cloudflare, le
+  // déploiement crée l'enregistrement DNS et le certificat de kreate.
+  "routes": [{ "pattern": "kreate.kayzen-lyon.com", "custom_domain": true }],
+  // Ancienne adresse gardée active pour les liens existants (canonical vers kreate).
+  "workers_dev": true,
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   // Indispensable : avec keep_names, esbuild injecte des appels __name dans

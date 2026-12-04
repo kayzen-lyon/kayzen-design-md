@@ -1,8 +1,8 @@
-# Kayzen DESIGN.md
+# Kreate
 
 Générateur gratuit et open source (MIT) de fichiers **DESIGN.md** : donnez l'adresse d'une page publique, l'outil lit ses styles calculés et écrit le design system du site au format de Google, prêt pour Claude, Cursor, Copilot ou Replica.
 
-En ligne : https://kayzen-design-md.skyymar69.workers.dev
+En ligne : https://kreate.kayzen-lyon.com
 
 ## Ce que l'outil produit
 
@@ -24,7 +24,7 @@ L'analyse est déterministe, sans modèle d'IA : regroupement des couleurs et at
 ## API
 
 ```bash
-curl "https://kayzen-design-md.skyymar69.workers.dev/api/design.md?url=https://stripe.com"
+curl "https://kreate.kayzen-lyon.com/api/design.md?url=https://stripe.com"
 ```
 
 `POST /api/extract` avec `{ "url": "https://…" }` renvoie les jetons et les cinq fichiers en JSON. 6 analyses par minute et par adresse IP.
