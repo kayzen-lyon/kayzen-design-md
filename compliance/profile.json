@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_name": "Kayzen DESIGN.md — générateur DESIGN.md gratuit et open source",
+  "project_name": "Kreate — générateur DESIGN.md gratuit et open source",
   "updated": "2026-12-03",
   "operator": {
     "type": { "value": "individual", "basis": "inferred", "note": "Éditeur : Tarek BELHADJ, entrepreneur individuel (Kayzen Web), d'après src/lib/constants.ts du site Kayzen" },

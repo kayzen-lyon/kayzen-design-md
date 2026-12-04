@@ -20,12 +20,15 @@ type Tab = (typeof TABS)[number];
 const DIRECT = ["formats", "method", "api", "faq"] as const;
 const DIRECT_HREF = { formats: "/formats", method: "/methode", api: "/api", faq: "/faq" } as const;
 
+/** Symbole Kreate : version claire sur fond clair, inversée (K clair) sur fond
+ *  sombre. `inverse` force la version inversée (pied de page, toujours sombre). */
 export const Brand = ({ inverse = false }: { inverse?: boolean }) => (
   <>
-    <img src="/kayzen-logo.webp" alt="" className="h-11 w-11 shrink-0" width={44} height={44} loading="eager" decoding="sync" />
-    <span className={`text-lg sm:text-xl font-display font-bold tracking-tight uppercase ${inverse ? "text-white" : "text-navy"}`}>
-      KAYZEN <span className={inverse ? "text-kz-accent" : "text-primary"}>DESIGN.MD</span>
-    </span>
+    {!inverse && (
+      <img src="/kreate-mark.webp" alt="" className="h-11 w-auto shrink-0 dark:hidden" width={60} height={44} loading="eager" decoding="sync" />
+    )}
+    <img src="/kreate-mark-inverse.webp" alt="" className={`h-11 w-auto shrink-0 ${inverse ? "" : "hidden dark:block"}`} width={60} height={44} loading="eager" decoding="sync" />
+    <span className={`text-xl sm:text-2xl font-display font-bold tracking-tight ${inverse ? "text-white" : "text-navy"}`}>Kreate</span>
   </>
 );
 

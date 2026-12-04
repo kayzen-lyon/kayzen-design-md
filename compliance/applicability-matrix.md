@@ -1,6 +1,6 @@
 # Applicability matrix
 
-Project: Kayzen DESIGN.md — générateur DESIGN.md gratuit et open source
+Project: Kreate — générateur DESIGN.md gratuit et open source
 
 Generated: 2026-12-03
 

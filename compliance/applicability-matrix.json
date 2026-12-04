@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated": "2026-12-03",
-  "project_name": "Kayzen DESIGN.md — générateur DESIGN.md gratuit et open source",
+  "project_name": "Kreate — générateur DESIGN.md gratuit et open source",
   "disclaimer": "This matrix was produced by an AI tool (the eu-web-compliance skill) from the answers listed below. It is not legal advice and it is not an audit. It says which texts appear to concern the project; it does not say that the site complies with them. Have it checked by a qualified professional before relying on it.",
   "to_confirm_rule": "Every row marked to-confirm is handled as if it applied until the answer is confirmed.",
   "assumptions": {

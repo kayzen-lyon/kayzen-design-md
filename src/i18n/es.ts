@@ -2,47 +2,47 @@ import type { Dict } from "./fr";
 
 export const dictEs: Dict = {
   meta: {
-    siteName: "Kayzen DESIGN.md",
+    siteName: "Kreate",
     pages: {
       "/": {
-        title: "Generador DESIGN.md gratis, código abierto · Kayzen DESIGN.md",
+        title: "Generador DESIGN.md gratis, código abierto · Kreate",
         description:
           "Generador DESIGN.md gratis: pega la URL de un sitio público y obtén su design system, medido en un navegador real, en DESIGN.md, CSS, Tailwind y tokens DTCG.",
       },
       "/formats": {
-        title: "Formatos: DESIGN.md, CSS, Tailwind, DTCG · Kayzen DESIGN.md",
+        title: "Formatos: DESIGN.md, CSS, Tailwind, DTCG · Kreate",
         description: "Qué contiene cada archivo generado, con un extracto real: DESIGN.md de Google, variables CSS, tema Tailwind, tokens DTCG y contexto Replica.",
       },
       "/methode": {
-        title: "Cómo se mide el design system · Kayzen DESIGN.md",
+        title: "Cómo se mide el design system · Kreate",
         description: "Navegador real, estilos calculados, cuatro anchos de pantalla, análisis determinista sin modelo de lenguaje: cómo se mide un sitio y lo que no se ve.",
       },
       "/api": {
-        title: "API DESIGN.md para agentes de IA y scripts · Kayzen DESIGN.md",
+        title: "API DESIGN.md para agentes de IA y scripts · Kreate",
         description: "Obtén un DESIGN.md con una sola petición: GET /api/design.md o POST /api/extract, sin clave. Ejemplos curl, formato de respuesta y límites.",
       },
       "/comparatif": {
-        title: "Alternativa gratis a los generadores de pago · Kayzen DESIGN.md",
+        title: "Alternativa gratis a los generadores de pago · Kreate",
         description: "Generadores cerrados con créditos o una herramienta MIT sin cuenta: comparación punto por punto de precio, formato, exportaciones y reproducibilidad.",
       },
       "/faq": {
-        title: "Preguntas frecuentes sobre DESIGN.md · Kayzen DESIGN.md",
+        title: "Preguntas frecuentes sobre DESIGN.md · Kreate",
         description: "Qué es un DESIGN.md, cómo usarlo con Claude, Cursor o Copilot, qué datos se guardan y por qué faltan algunos valores.",
       },
       "/open-source": {
-        title: "Código MIT, contribución y autoalojamiento · Kayzen DESIGN.md",
+        title: "Código MIT, contribución y autoalojamiento · Kreate",
         description: "El generador se publica con licencia MIT. Lee el código, informa de un problema, propón una mejora o despliega tu propia instancia en Cloudflare.",
       },
-      "/mentions-legales": { title: "Aviso legal · Kayzen DESIGN.md", description: "Editor, alojamiento y licencia del sitio Kayzen DESIGN.md." },
-      "/confidentialite": { title: "Política de privacidad · Kayzen DESIGN.md", description: "Datos tratados por Kayzen DESIGN.md: la URL analizada, una caché de 7 días, sin cookies ni medición de audiencia." },
-      "/404": { title: "Página no encontrada · Kayzen DESIGN.md", description: "Esta dirección no existe en Kayzen DESIGN.md." },
+      "/mentions-legales": { title: "Aviso legal · Kreate", description: "Editor, alojamiento y licencia del sitio Kreate." },
+      "/confidentialite": { title: "Política de privacidad · Kreate", description: "Datos tratados por Kreate: la URL analizada, una caché de 7 días, sin cookies ni medición de audiencia." },
+      "/404": { title: "Página no encontrada · Kreate", description: "Esta dirección no existe en Kreate." },
     },
   },
 
   common: {
     skip: "Ir al contenido",
     newTab: " (nueva pestaña)",
-    home: "Kayzen DESIGN.md, inicio",
+    home: "Kreate, inicio",
     generate: "Generar un DESIGN.md",
     readMore: "Más información",
     viewCode: "Ver el código",
@@ -299,8 +299,8 @@ export const dictEs: Dict = {
     eyebrow: "Comparativa",
     title: "Una herramienta común, no una suscripción",
     lede: "Los generadores de DESIGN.md más visibles son cerrados y se pagan por créditos. Este se publica con licencia MIT para la comunidad.",
-    caption: "Comparación entre los generadores cerrados y Kayzen DESIGN.md",
-    head: ["Criterio", "Generadores cerrados", "Kayzen DESIGN.md"],
+    caption: "Comparación entre los generadores cerrados y Kreate",
+    head: ["Criterio", "Generadores cerrados", "Kreate"],
     rows: [
       ["Precio", "Créditos de pago por generación", "Gratis, sin límite de cuenta"],
       ["Código fuente", "Cerrado", "MIT: léelo, modifícalo, alójalo"],
@@ -334,7 +334,7 @@ export const dictEs: Dict = {
   oss: {
     eyebrow: "Código abierto",
     title: "El código es tuyo",
-    lede: "Kayzen DESIGN.md se publica con licencia MIT. Úsalo, audítalo, mejóralo, alójalo: la única condición es conservar el aviso de licencia.",
+    lede: "Kreate se publica con licencia MIT. Úsalo, audítalo, mejóralo, alójalo: la única condición es conservar el aviso de licencia.",
     contribute: {
       title: "Contribuir",
       items: [
