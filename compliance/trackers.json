@@ -13,6 +13,13 @@
       "match": "exact",
       "purpose": "user-preference",
       "justification": "Réglages d'accessibilité (taille du texte, contraste, police, animations, liens soulignés) choisis explicitement par le visiteur ; écrits seulement quand il change un réglage, jamais lus ni envoyés par le serveur."
+    },
+    {
+      "name": "kz-history",
+      "kind": "localStorage",
+      "match": "exact",
+      "purpose": "user-preference",
+      "justification": "Historique des analyses gardé à la demande explicite du visiteur (bouton « Garder sur cet appareil ») ; douze au plus, effaçable, jamais lu ni envoyé par le serveur."
     }
   ],
   "third_parties": []

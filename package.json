@@ -13,7 +13,10 @@
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "test": "vitest run",
-    "check": "tsc --noEmit -p tsconfig.json && vitest run"
+    "check": "tsc --noEmit -p tsconfig.json && vitest run",
+    "gallery": "node scripts/gallery.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@cloudflare/puppeteer": "^2.0.1",
@@ -23,6 +26,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.16",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

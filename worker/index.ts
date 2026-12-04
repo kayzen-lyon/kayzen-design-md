@@ -44,9 +44,9 @@ const cacheKey = (url: string) => `${ENGINE_VERSION}:${url}`;
 class QuotaError extends Error {}
 
 /**
- * Réutilise une session de navigateur libre plutôt que d'en ouvrir une : l'offre
- * gratuite limite le nombre d'ouvertures par minute. Les sessions restent
- * vivantes 2 minutes après usage (`keep_alive`) pour la demande suivante.
+ * Réutilise une session de navigateur libre s'il en reste une, sinon en ouvre
+ * une. La session est fermée dès la fin de l'analyse : l'offre gratuite compte
+ * le temps d'ouverture, et une session gardée en attente l'épuisait vite.
  */
 const getBrowser = async (env: Env) => {
   const sessions = (await puppeteer.sessions(env.BROWSER)) as { sessionId: string; connectionId?: string }[];
@@ -62,7 +62,7 @@ const getBrowser = async (env: Env) => {
     const wait = Math.ceil((limits.timeUntilNextAllowedBrowserAcquisition ?? 60_000) / 1000);
     throw new QuotaError(`Tous les navigateurs gratuits sont occupés. Réessayez dans ${wait} secondes.`);
   }
-  return puppeteer.launch(env.BROWSER, { keep_alive: 120_000 });
+  return puppeteer.launch(env.BROWSER);
 };
 
 const capture = async (env: Env, url: string): Promise<RawCapture> => {
@@ -88,7 +88,7 @@ const capture = async (env: Env, url: string): Promise<RawCapture> => {
     return { ...base, url: page.url(), responsive };
   } finally {
     await Promise.all(pages.map((p) => p.close().catch(() => {})));
-    await browser.disconnect();
+    await browser.close().catch(() => browser.disconnect());
   }
 };
 

@@ -96,6 +96,12 @@ export const Confidentialite = () => (
           <td>Dans votre navigateur, jusqu'à ce que vous l'effaciez ou cliquiez sur « Rétablir les réglages »</td>
         </tr>
         <tr>
+          <td>Historique des analyses (adresse, date, couleurs, polices mesurées)</td>
+          <td>Revoir et comparer vos analyses, quand vous cliquez « Garder sur cet appareil »</td>
+          <td>Stockage strictement nécessaire au service demandé</td>
+          <td>Dans votre navigateur, douze analyses au plus, jusqu'à ce que vous cliquiez « Effacer l'historique »</td>
+        </tr>
+        <tr>
           <td>Choix du thème clair ou sombre</td>
           <td>Afficher le thème choisi, à votre demande</td>
           <td>Stockage strictement nécessaire au service demandé</td>

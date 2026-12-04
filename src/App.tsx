@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { Layout } from "@/components/Layout";
 import { I18nProvider } from "@/i18n";
 import { splitPath } from "@/i18n/locales";
+import { Gallery } from "@/pages/Gallery";
 import { Home } from "@/pages/Home";
 import { Confidentialite, MentionsLegales } from "@/pages/Legal";
 import { Api, Comparatif, Faq, Formats, Methode, NotFound, OpenSource } from "@/pages/Pages";
@@ -14,6 +15,7 @@ export const VIEWS: Record<string, ComponentType> = {
   "/comparatif": Comparatif,
   "/faq": Faq,
   "/open-source": OpenSource,
+  "/galerie": Gallery,
 };
 /** Textes légaux : en français seulement, la version qui fait foi. */
 export const LEGAL_VIEWS: Record<string, ComponentType> = {

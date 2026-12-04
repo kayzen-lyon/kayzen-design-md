@@ -6,9 +6,10 @@
  * - un clic sur une couleur copie sa valeur.
  */
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { Check, ClipboardPaste, Copy, Download, Link2, Loader2 } from "lucide-react";
+import { Bookmark, BookmarkCheck, Check, ClipboardPaste, Copy, Download, Image, Link2, Loader2 } from "lucide-react";
 import type { ExtractResult, GeneratedFiles } from "@/engine/types";
 import { extractLocally } from "@/lib/local-extract";
+import { downloadPalette, readHistory, saveToHistory, toSnapshot } from "@/lib/snapshot";
 import { useT } from "@/i18n";
 import type { Dict } from "@/i18n/fr";
 import { KzButton, KzEyebrow } from "./kz";
@@ -257,6 +258,9 @@ const Result = ({ result }: { result: ExtractResult }) => {
   const [shared, flashShared] = useFlash<boolean>();
   const tabRefs = useRef<Partial<Record<keyof GeneratedFiles, HTMLButtonElement | null>>>({});
   const host = tokens.name;
+  const snap = toSnapshot(tokens);
+  const [kept, setKept] = useState(false);
+  useEffect(() => setKept(readHistory().some((x) => x.url === snap.url)), [snap.url]);
 
   const copyText = async (text: string) => {
     try {
@@ -296,6 +300,16 @@ const Result = ({ result }: { result: ExtractResult }) => {
           <KzButton variant="ghost" size="sm" onClick={async () => (await copyText(window.location.href)) && flashShared(true)}>
             {shared ? <Check className="h-4 w-4" aria-hidden="true" /> : <Link2 className="h-4 w-4" aria-hidden="true" />}
             <span aria-live="polite">{shared ? r.shared : r.share}</span>
+          </KzButton>
+          <KzButton variant="ghost" size="sm" aria-pressed={kept} onClick={() => {
+              saveToHistory(snap);
+              setKept(true);
+            }}>
+            {kept ? <BookmarkCheck className="h-4 w-4" aria-hidden="true" /> : <Bookmark className="h-4 w-4" aria-hidden="true" />}
+            {kept ? r.kept : r.keep}
+          </KzButton>
+          <KzButton variant="ghost" size="sm" onClick={() => downloadPalette(snap)}>
+            <Image className="h-4 w-4" aria-hidden="true" /> {r.png}
           </KzButton>
           <KzButton variant="ghost" size="sm" onClick={downloadAll}>
             <Download className="h-4 w-4" aria-hidden="true" /> {r.downloadAll}

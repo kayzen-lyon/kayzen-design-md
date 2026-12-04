@@ -1,9 +1,11 @@
-import { useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Pause, Play, Trash2 } from "lucide-react";
 import { EXAMPLES, GeneratorForm, GeneratorResult, useGenerator, type Gen } from "@/components/Generator";
 import { HeroDemo } from "@/components/HeroDemo";
 import { NumberTicker } from "@/components/NumberTicker";
-import { KzEyebrow, KzSectionHead } from "@/components/kz";
+import { Swatch } from "@/components/Snapshot";
+import { KzButton, KzEyebrow, KzSectionHead } from "@/components/kz";
+import { clearHistory, readHistory, removeFromHistory, type Snapshot } from "@/lib/snapshot";
 import { useI18n, useHref } from "@/i18n";
 
 const Hero = ({ gen }: { gen: Gen }) => {
@@ -154,6 +156,66 @@ const Next = () => {
   );
 };
 
+/** Analyses gardées par le visiteur dans ce navigateur (rien côté serveur). */
+const History = ({ gen }: { gen: Gen }) => {
+  const { t } = useI18n();
+  const h = t.history;
+  const href = useHref();
+  const [list, setList] = useState<Snapshot[]>([]);
+  useEffect(() => {
+    const load = () => setList(readHistory());
+    load();
+    window.addEventListener("kz-history", load);
+    return () => window.removeEventListener("kz-history", load);
+  }, []);
+  if (!list.length) return null;
+  return (
+    <section className="kz-surface-base py-[calc(var(--section-y)*0.8)]" aria-labelledby="hist-title">
+      <div className="kz-container grid gap-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <KzSectionHead id="hist-title" eyebrow={h.eyebrow} title={h.title} lede={h.lede} />
+          <div className="flex flex-wrap gap-2">
+            {list.length > 1 && (
+              <KzButton size="sm" variant="ghost" href={href("/galerie#comparer")}>
+                {h.compare}
+              </KzButton>
+            )}
+            <KzButton size="sm" variant="ghost" onClick={clearHistory}>
+              <Trash2 className="h-4 w-4" aria-hidden="true" /> {h.clear}
+            </KzButton>
+          </div>
+        </div>
+        <ul className="grid gap-3">
+          {list.map((s) => (
+            <li key={s.url} className="hist-item flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-border bg-card px-5 py-4">
+              <span className="min-w-[10rem] flex-1">
+                <span className="block font-display font-semibold">{s.host}</span>
+                <span className="block font-kz-mono text-kz-label text-kz-muted">
+                  <time dateTime={s.measuredAt}>{s.measuredAt}</time>
+                </span>
+              </span>
+              <span className="flex gap-1" aria-hidden="true">
+                {Object.values(s.colors).map((hex, i) => (
+                  <Swatch key={i} hex={hex} className="h-7 w-7 rounded-md" />
+                ))}
+              </span>
+              <span className="flex gap-2">
+                <KzButton size="sm" onClick={() => void gen.run(s.url)} disabled={gen.state.status === "loading"}>
+                  {h.open}
+                  <span className="sr-only"> : {s.host}</span>
+                </KzButton>
+                <button type="button" className="hist-remove" onClick={() => removeFromHistory(s.url)} aria-label={h.remove(s.host)} title={h.remove(s.host)}>
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
 export const Home = () => {
   const gen = useGenerator();
   return (
@@ -166,6 +228,7 @@ export const Home = () => {
           </div>
         </section>
       )}
+      <History gen={gen} />
       <Examples gen={gen} />
       <Stats />
       <Bento />

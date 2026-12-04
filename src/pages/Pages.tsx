@@ -8,7 +8,7 @@ import { KzButton, KzEyebrow, KzFaq, KzSectionHead } from "@/components/kz";
 import { useI18n, useHref } from "@/i18n";
 import { REPO_URL, SITE_URL } from "@/lib/site";
 
-const PageHead = ({ eyebrow, title, lede, children }: { eyebrow: string; title: string; lede?: string; children?: ReactNode }) => (
+export const PageHead = ({ eyebrow, title, lede, children }: { eyebrow: string; title: string; lede?: string; children?: ReactNode }) => (
   <section className="kz-surface-base hero-dots border-b border-border" aria-labelledby="page-title">
     <div className="kz-container grid gap-6 py-[calc(var(--section-y)*0.9)]">
       <KzEyebrow className="reveal">{eyebrow}</KzEyebrow>

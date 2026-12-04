@@ -15,7 +15,7 @@ export type LocaleCode = Locale["code"];
 export const DEFAULT_LOCALE: Locale = LOCALES[0];
 
 /** Pages du site, communes à toutes les langues (chemin sans préfixe). */
-export const PAGES = ["/", "/formats", "/methode", "/api", "/comparatif", "/faq", "/open-source", "/mentions-legales", "/confidentialite"] as const;
+export const PAGES = ["/", "/formats", "/methode", "/api", "/comparatif", "/faq", "/open-source", "/galerie", "/mentions-legales", "/confidentialite"] as const;
 export type PagePath = (typeof PAGES)[number];
 
 /** Sépare le préfixe de langue du reste du chemin. */

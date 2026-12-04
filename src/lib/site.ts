@@ -15,11 +15,13 @@ export const EDITOR = {
   website: "https://www.kayzen-lyon.com",
 };
 
-/** Hébergeur : l'adresse, le téléphone et les garanties de transfert doivent être
- *  fournis par l'éditeur (eu-web-compliance, règle 7). Ne pas les deviner. */
+/** Hébergeur : coordonnées et mécanisme de transfert relevés le 4 décembre 2026
+ *  sur cloudflare.com/privacypolicy et cloudflare.com/cloudflare-customer-dpa.
+ *  L'éditeur valide ce texte avant publication (eu-web-compliance, règle 7). */
 export const HOST = {
   name: "Cloudflare, Inc.",
-  address: "[adresse de l'hébergeur, à confirmer par l'éditeur]",
-  phone: "[téléphone de l'hébergeur, à confirmer par l'éditeur]",
-  transferSafeguards: "[garanties de transfert, à confirmer par l'éditeur]",
+  address: "101 Townsend St, San Francisco, CA 94107, États-Unis",
+  phone: "+1 (650) 319-8930",
+  transferSafeguards:
+    "certification de Cloudflare, Inc. au Data Privacy Framework UE–États-Unis ; à défaut, clauses contractuelles types de la Commission européenne (décision 2021/914), prévues par l'accord de traitement des données de Cloudflare",
 };

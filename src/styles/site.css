@@ -352,3 +352,18 @@ html.reduce-motion .mq-list[aria-hidden="true"] { display: none; }
 html.reduce-motion .mq-list { flex-wrap: wrap; justify-content: center; }
 /* Souligner les liens : tous les liens du contenu, pas les boutons. */
 html.underline-links main a:not(.kz-btn), html.underline-links footer a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* Galerie, historique, comparaison */
+.snap-swatch { display: block; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.snap-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 12px; }
+.gal-select {
+  height: 52px; width: 100%; padding-inline: 16px; border-radius: 14px;
+  background: var(--kz-raised); color: var(--kz-fg); font: 500 1rem/1 var(--kz-font-body, inherit);
+  box-shadow: 0 0 0 1px var(--kz-line-strong);
+}
+.gal-select:focus-visible, .hist-remove:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.hist-remove {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+  color: var(--kz-fg-muted); box-shadow: 0 0 0 1px var(--kz-line); transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+.hist-remove:hover { color: hsl(var(--destructive)); box-shadow: 0 0 0 1px hsl(var(--destructive) / 0.5); }

@@ -1,6 +1,6 @@
-# 100 améliorations — Kayzen DESIGN.md
+# 100 améliorations — Kreate
 
-État au 3 décembre 2026. **[fait]** : appliqué et déployé sur https://kayzen-design-md.skyymar69.workers.dev. **[à faire]** : proposé, pas encore fait.
+État au 4 décembre 2026. **[fait]** : appliqué et déployé sur https://kreate.kayzen-lyon.com. **[en partie]** : fait pour ce qui ne dépend pas de vous, le reste est indiqué.
 
 ## Navigation et structure (1–15)
 
@@ -60,7 +60,7 @@
 45. [fait] Liste des manques en anglais marquée `lang="en"`.
 46. [fait] Bouton de thème clair/sombre.
 47. [fait] Grille de fond verticale (`KzGridOverlay`) supprimée.
-48. [à faire] Faire vérifier les 25 points manuels du rapport par une personne (lecteur d'écran, zoom 400 %).
+48. [en partie] Vérifications hors outil automatique : affichage à 320 px sur 12 pages, parcours clavier, mega-menu (`compliance/manual-checks.md`). Le test au lecteur d'écran reste à faire par une personne.
 
 ## Générateur et résultat (49–66)
 
@@ -79,9 +79,9 @@
 61. [fait] Copie et téléchargement par fichier.
 62. [fait] Carte de résultat qui ne déborde plus sur les grands écrans.
 63. [fait] Grande typographie tronquée proprement au lieu de chevaucher le tableau.
-64. [à faire] Historique local des dernières analyses.
-65. [à faire] Comparaison côte à côte de deux sites.
-66. [à faire] Export PNG de la palette.
+64. [fait] Historique local des analyses, écrit seulement sur « Garder sur cet appareil », effaçable, déclaré dans la politique de confidentialité.
+65. [fait] Comparaison de deux sites côte à côte (galerie ou historique) : couleurs par rôle, polices, rayons, contrastes.
+66. [fait] Export de la palette en PNG, dans le résultat et dans la galerie.
 
 ## SEO et SXO (67–82)
 
@@ -99,8 +99,8 @@
 78. [fait] Page Comparatif (intention « alternative à… »).
 79. [fait] Page API avec exemples `curl` copiables.
 80. [fait] Hydratation React au lieu d'un rendu à vide.
-81. [à faire] Déclarer le site dans Google Search Console et Bing Webmaster Tools.
-82. [à faire] Domaine propre à la place de `workers.dev`.
+81. [en partie] IndexNow en place (`npm run indexnow`) ; Google Search Console et Bing demandent votre compte : marche à suivre dans `docs/REFERENCEMENT.md`.
+82. [fait] Domaine `kreate.kayzen-lyon.com`, `workers.dev` gardé pour les liens existants.
 
 ## Contenu et confiance (83–90)
 
@@ -110,8 +110,8 @@
 86. [fait] Extraits de formats signalés comme raccourcis, sans fausse analyse revendiquée.
 87. [fait] Page Méthode : ce qui est mesuré et ce qui ne l'est pas.
 88. [fait] Page Open source : contribuer, héberger, pile technique.
-89. [à faire] Galerie d'exemples réels générés et vérifiés.
-90. [à faire] Journal des versions public.
+89. [fait] Galerie de six sites mesurés avec le moteur de l'outil dans Chromium (`npm run gallery` pour la régénérer).
+90. [fait] Journal des versions public (`CHANGELOG.md`), lié depuis le pied de page.
 
 ## Technique, sécurité et conformité (91–100)
 
@@ -122,6 +122,6 @@
 95. [fait] Code d'erreur par type d'échec dans le mode local.
 96. [fait] `dist-ssr/` et `.claude/` ignorés par Git.
 97. [fait] Contrôle eu-web-compliance relancé : 0 non-conformité automatique, 73 points à revoir, 25 vérifications manuelles.
-98. [à faire] Remplir les champs entre crochets des pages légales : adresse et téléphone de l'hébergeur, garanties de transfert, bases légales et durées de conservation.
-99. [à faire] Tests de bout en bout Playwright sur le parcours d'analyse.
-100. [à faire] Passer à l'offre payante Browser Rendering si le quota gratuit quotidien ne suffit pas (coût à valider avant).
+98. [en partie] Adresse, téléphone et garanties de transfert de Cloudflare renseignés d'après ses pages officielles. Les bases légales et la durée des journaux de l'hébergeur restent entre crochets : c'est à l'éditeur de les décider.
+99. [fait] Six tests de bout en bout Playwright (`npm run e2e`), dont une analyse complète en mode local, l'historique et l'export PNG.
+100. [fait] Quota gratuit préservé : le navigateur distant est fermé dès la fin de l'analyse au lieu de rester ouvert deux minutes. L'offre payante reste une décision à prendre de votre côté.

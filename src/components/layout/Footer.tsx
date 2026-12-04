@@ -17,6 +17,7 @@ export const Footer = () => {
       links: [
         { label: f.links.generate, href: href("/#generer") },
         { label: f.links.formats, href: href("/formats") },
+        { label: f.links.gallery, href: href("/galerie") },
         { label: f.links.compare, href: href("/comparatif") },
         { label: f.links.method, href: href("/methode") },
       ],
@@ -27,6 +28,7 @@ export const Footer = () => {
         { label: f.links.api, href: href("/api") },
         { label: f.links.faq, href: href("/faq") },
         { label: f.links.oss, href: href("/open-source") },
+        { label: f.links.changelog, href: `${REPO_URL}/blob/main/CHANGELOG.md`, external: true },
         { label: f.links.issues, href: `${REPO_URL}/issues`, external: true },
         { label: f.links.spec, href: "https://github.com/google-labs-code/design.md", external: true },
       ],
